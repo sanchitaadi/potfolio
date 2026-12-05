@@ -1,12 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowLeft,
-  ArrowRight,
   ArrowUpRight,
   Cpu,
   GraduationCap,
@@ -19,7 +15,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -27,7 +23,6 @@ import TiltCard from "@/components/ui/TiltCard";
 import Magnetic from "@/components/ui/Magnetic";
 import { SocialIcon } from "@/components/ui/Icons";
 import { projects, type Project, type ProjectPreviewKind } from "@/data/portfolio";
-import { useIsDesktop } from "@/hooks/useMediaQuery";
 import { EASE_OUT_EXPO } from "@/lib/motion";
 import { lockScroll } from "@/lib/scroll";
 
@@ -59,9 +54,9 @@ function GeneratedPreview({ kind, title }: { kind: ProjectPreviewKind; title: st
         aria-label={`${title} interface preview`}
         className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#071510] via-ink-2 to-[#040907] p-6 transition-transform duration-700 ease-out group-hover:scale-105"
       >
-        <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-cyan/20 blur-3xl" />
+        <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-emerald/15 blur-3xl" />
         <div className="flex items-center justify-between">
-          <span className="label-mono inline-flex items-center gap-2 rounded-full border border-cyan/30 bg-cyan/10 px-3 py-1 text-cyan">
+          <span className="label-mono inline-flex items-center gap-2 rounded-full border border-emerald/30 bg-emerald/10 px-3 py-1 text-emerald">
             <Users size={12} aria-hidden="true" />
             Flatmate Matching
           </span>
@@ -81,7 +76,7 @@ function GeneratedPreview({ kind, title }: { kind: ProjectPreviewKind; title: st
                 <p className="text-sm font-semibold text-paper">{row.name}</p>
                 <p className="text-xs text-muted">{row.meta}</p>
               </div>
-              <span className="label-mono rounded-full border border-cyan/30 bg-cyan/10 px-2.5 py-1 text-[10px] text-cyan">
+              <span className="label-mono rounded-full border border-emerald/30 bg-emerald/10 px-2.5 py-1 text-[10px] text-emerald">
                 {row.badge}
               </span>
             </div>
@@ -90,7 +85,7 @@ function GeneratedPreview({ kind, title }: { kind: ProjectPreviewKind; title: st
 
         <div className="flex items-center justify-between border-t border-line-soft pt-3 text-xs text-muted">
           <span>Next.js + Supabase</span>
-          <span className="text-cyan">NestMate UI</span>
+          <span className="text-emerald">NestMate UI</span>
         </div>
       </div>
     );
@@ -103,11 +98,11 @@ function GeneratedPreview({ kind, title }: { kind: ProjectPreviewKind; title: st
         className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#071310] via-ink-2 to-[#050706] p-6 transition-transform duration-700 ease-out group-hover:scale-105"
       >
         <div className="pointer-events-none absolute inset-0 bg-grid opacity-45" />
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-52 w-52 -translate-x-1/2 -translate-y-1/2 rounded-full border border-violet/30" />
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan/40" />
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-52 w-52 -translate-x-1/2 -translate-y-1/2 rounded-full border border-emerald/20" />
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full border border-emerald/35" />
 
         <div className="relative flex items-center justify-between">
-          <span className="label-mono inline-flex items-center gap-2 rounded-full border border-violet/35 bg-violet/15 px-3 py-1 text-cyan">
+          <span className="label-mono inline-flex items-center gap-2 rounded-full border border-emerald/30 bg-emerald/10 px-3 py-1 text-emerald">
             <MapPin size={12} aria-hidden="true" />
             North East India GIS
           </span>
@@ -115,8 +110,8 @@ function GeneratedPreview({ kind, title }: { kind: ProjectPreviewKind; title: st
         </div>
 
         <div className="relative my-auto flex items-center justify-center py-6">
-          <div className="relative flex items-center gap-3 rounded-2xl border border-cyan/35 bg-ink/85 px-4 py-3 backdrop-blur-md">
-            <span className="h-2.5 w-2.5 rounded-full bg-cyan animate-pulse-dot" />
+          <div className="relative flex items-center gap-3 rounded-2xl border border-emerald/35 bg-ink/85 px-4 py-3 backdrop-blur-md">
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald animate-pulse-dot" />
             <div>
               <p className="text-xs font-semibold text-paper">Landslide Risk Monitor</p>
               <p className="text-[11px] text-muted">Early warning &amp; terrain alerts</p>
@@ -126,7 +121,7 @@ function GeneratedPreview({ kind, title }: { kind: ProjectPreviewKind; title: st
 
         <div className="relative flex items-center justify-between border-t border-line-soft pt-3 text-xs text-muted">
           <span>Interactive Map Layer</span>
-          <span className="text-cyan">NER-SAFE</span>
+          <span className="text-emerald">NER-SAFE</span>
         </div>
       </div>
     );
@@ -274,10 +269,10 @@ function GeneratedPreview({ kind, title }: { kind: ProjectPreviewKind; title: st
       aria-label={`${title} interface preview`}
       className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0c1a14] via-ink-2 to-[#050706] p-6 transition-transform duration-700 ease-out group-hover:scale-105"
     >
-      <div className="pointer-events-none absolute -bottom-10 -left-10 h-44 w-44 rounded-full bg-magenta/20 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-10 -left-10 h-44 w-44 rounded-full bg-emerald/15 blur-3xl" />
 
       <div className="flex items-center justify-between">
-        <span className="label-mono inline-flex items-center gap-2 rounded-full border border-magenta/30 bg-magenta/10 px-3 py-1 text-magenta">
+        <span className="label-mono inline-flex items-center gap-2 rounded-full border border-emerald/25 bg-emerald/10 px-3 py-1 text-emerald">
           <ShoppingBag size={12} aria-hidden="true" />
           Storefront &amp; Admin
         </span>
@@ -286,12 +281,12 @@ function GeneratedPreview({ kind, title }: { kind: ProjectPreviewKind; title: st
 
       <div className="my-auto grid grid-cols-2 gap-3 py-4">
         <div className="rounded-xl border border-line bg-card/90 p-3.5">
-          <Layers size={16} className="mb-2 text-cyan" aria-hidden="true" />
+          <Layers size={16} className="mb-2 text-emerald" aria-hidden="true" />
           <p className="text-xs font-semibold text-paper">Catalog Engine</p>
           <p className="mt-0.5 text-[11px] text-muted">Products &amp; categories</p>
         </div>
         <div className="rounded-xl border border-line bg-card/90 p-3.5">
-          <ShoppingBag size={16} className="mb-2 text-magenta" aria-hidden="true" />
+          <ShoppingBag size={16} className="mb-2 text-emerald" aria-hidden="true" />
           <p className="text-xs font-semibold text-paper">Admin Panel</p>
           <p className="mt-0.5 text-[11px] text-muted">Inventory &amp; orders</p>
         </div>
@@ -299,7 +294,7 @@ function GeneratedPreview({ kind, title }: { kind: ProjectPreviewKind; title: st
 
       <div className="flex items-center justify-between border-t border-line-soft pt-3 text-xs text-muted">
         <span>Next.js E-Commerce</span>
-        <span className="text-magenta">Peachy Plate</span>
+        <span className="text-emerald">Peachy Plate</span>
       </div>
     </div>
   );
@@ -308,21 +303,17 @@ function GeneratedPreview({ kind, title }: { kind: ProjectPreviewKind; title: st
 function ProjectCard({
   project,
   onSelect,
-  horizontal,
 }: {
   project: Project;
   onSelect: (p: Project) => void;
-  horizontal?: boolean;
 }) {
   const [hovered, setHovered] = useState(false);
   const [mouse, setMouse] = useState({ x: 0.5, y: 0.5 });
 
   return (
     <TiltCard
-      max={5}
-      className={`group overflow-hidden rounded-3xl border border-line bg-card/80 backdrop-blur-xl transition-colors duration-300 hover:border-cyan/55 ${
-        horizontal ? "w-[min(76vw,820px)] shrink-0" : "w-full"
-      }`}
+      max={4}
+      className="group overflow-hidden rounded-3xl border border-line bg-card/80 backdrop-blur-xl transition-colors duration-300 hover:border-emerald/55"
     >
       <div
         data-cursor-text="VIEW"
@@ -338,23 +329,15 @@ function ProjectCard({
         className="grid items-stretch lg:grid-cols-12"
       >
         {/* Visual Preview + WebGL Ripple Shader */}
-        <div
-          className={`relative overflow-hidden border-b border-line-soft bg-ink lg:col-span-5 lg:border-b-0 lg:border-r ${
-            horizontal ? "min-h-[210px]" : "min-h-[240px] sm:min-h-[300px]"
-          }`}
-        >
+        <div className="relative min-h-[240px] overflow-hidden border-b border-line-soft bg-ink sm:min-h-[300px] lg:col-span-5 lg:border-b-0 lg:border-r">
           <ProjectVisual project={project} hovered={hovered} mouse={mouse} />
         </div>
 
         {/* Info */}
-        <div
-          className={`flex flex-col justify-between lg:col-span-7 ${
-            horizontal ? "p-6 sm:p-7" : "p-7 sm:p-9"
-          }`}
-        >
+        <div className="flex flex-col justify-between p-7 sm:p-9 lg:col-span-7">
           <div>
             <div className="flex items-center justify-between gap-4">
-              <span className="label-mono text-cyan">Project {project.number}</span>
+              <span className="label-mono text-emerald">Project {project.number}</span>
               <span className="label-mono text-muted">{project.tagline}</span>
             </div>
 
@@ -362,11 +345,11 @@ function ProjectCard({
               {project.title}
             </h3>
 
-            <p className="mt-4 text-sm leading-relaxed text-paper/85 sm:text-base">{project.description}</p>
+            <p className="mt-3 text-sm leading-relaxed text-paper/85 sm:text-base">{project.description}</p>
 
             <div className="mt-4 rounded-xl border border-line-soft bg-ink-2/70 p-3.5">
               <p className="label-mono text-[10px] text-emerald">How it works</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted">{project.howItWorks}</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">{project.howItWorks}</p>
             </div>
 
             <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies used">
@@ -381,7 +364,7 @@ function ProjectCard({
             </ul>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-line-soft pt-6">
+          <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-line-soft pt-5">
             <Magnetic>
               {project.liveUrl ? (
                 <a
@@ -412,7 +395,7 @@ function ProjectCard({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${project.title} GitHub repository (opens in a new tab)`}
-                  className="inline-flex items-center gap-2 rounded-full border border-line bg-ink-2/90 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-paper transition-colors duration-300 hover:border-cyan/60 hover:text-cyan"
+                  className="inline-flex items-center gap-2 rounded-full border border-line bg-ink-2/90 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-paper transition-colors duration-300 hover:border-emerald/60 hover:text-emerald"
                 >
                   <SocialIcon name="github" size={15} />
                   <span>GitHub</span>
@@ -428,76 +411,6 @@ function ProjectCard({
 
 export default function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
-  const isDesktop = useIsDesktop();
-  const reduced = Boolean(useReducedMotion());
-  const useHorizontal = isDesktop && !reduced;
-
-  const pinRef = useRef<HTMLDivElement>(null);
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const progressBarRef = useRef<HTMLDivElement>(null);
-  const stRef = useRef<ScrollTrigger | null>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    if (!useHorizontal || !pinRef.current || !viewportRef.current || !trackRef.current) return;
-    gsap.registerPlugin(ScrollTrigger);
-
-    const ctx = gsap.context(() => {
-      const track = trackRef.current;
-      const viewport = viewportRef.current;
-      if (!track || !viewport) return;
-
-      const getDistance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
-
-      const tween = gsap.to(track, {
-        x: () => -getDistance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: pinRef.current,
-          pin: true,
-          pinSpacing: true,
-          anticipatePin: 1,
-          scrub: 0.75,
-          start: "top top",
-          end: () => `+=${Math.max(400, getDistance())}`,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            if (progressBarRef.current) {
-              progressBarRef.current.style.transform = `scaleX(${self.progress})`;
-            }
-            const idx = Math.min(
-              projects.length - 1,
-              Math.max(0, Math.round(self.progress * (projects.length - 1))),
-            );
-            setActiveIndex(idx);
-          },
-        },
-      });
-
-      stRef.current = tween.scrollTrigger ?? null;
-    }, pinRef);
-
-    const timer = setTimeout(() => ScrollTrigger.refresh(), 350);
-    const ro = new ResizeObserver(() => ScrollTrigger.refresh());
-    ro.observe(trackRef.current);
-
-    return () => {
-      clearTimeout(timer);
-      ro.disconnect();
-      stRef.current = null;
-      ctx.revert();
-    };
-  }, [useHorizontal]);
-
-  function jumpToProject(index: number) {
-    const st = stRef.current;
-    if (!st) return;
-    const clamped = Math.max(0, Math.min(projects.length - 1, index));
-    const ratio = projects.length > 1 ? clamped / (projects.length - 1) : 0;
-    const targetY = st.start + ratio * (st.end - st.start);
-    window.scrollTo({ top: targetY, behavior: "smooth" });
-  }
 
   useEffect(() => {
     lockScroll(Boolean(selected));
@@ -515,92 +428,33 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative z-10 overflow-hidden border-t border-line-soft bg-ink-2/55"
+      className="relative z-10 overflow-hidden border-t border-line-soft bg-ink-2/55 py-24 sm:py-32"
     >
-      <div
-        ref={pinRef}
-        className={
-          useHorizontal
-            ? "flex min-h-screen flex-col justify-center pb-8 pt-20"
-            : "py-24 sm:py-32"
-        }
-      >
-        <div className="container-x">
-          <SectionHeading
-            id="projects-heading"
-            index="03"
-            label="Projects"
-            lines={["SELECTED", "WORK."]}
-            accentLine={1}
-            aside={
-              <p className="text-sm leading-relaxed text-muted">
-                A curated selection of full stack applications — focused on real-world utility,
-                clean architecture, and responsive design.
-              </p>
-            }
-          />
+      <div className="container-x">
+        <SectionHeading
+          id="projects-heading"
+          index="03"
+          label="Projects"
+          lines={["SELECTED", "WORK."]}
+          accentLine={1}
+          aside={
+            <p className="text-sm leading-relaxed text-muted">
+              A curated selection of full stack applications — focused on real-world utility,
+              clean architecture, and responsive design.
+            </p>
+          }
+        />
+
+        <div className="mt-14 space-y-8">
+          {projects.map((project, idx) => (
+            <Reveal key={project.slug} delay={Math.min(0.24, idx * 0.05)}>
+              <ProjectCard project={project} onSelect={setSelected} />
+            </Reveal>
+          ))}
         </div>
-
-        {useHorizontal ? (
-          <>
-            <div ref={viewportRef} className="container-x mt-8 overflow-hidden">
-              <div ref={trackRef} className="flex w-max items-stretch gap-7 pr-8">
-                {projects.map((project) => (
-                  <ProjectCard
-                    key={project.slug}
-                    project={project}
-                    onSelect={setSelected}
-                    horizontal
-                  />
-                ))}
-              </div>
-            </div>
-
-            {/* Horizontal gallery scroll progress + Prev/Next controls */}
-            <div className="container-x mt-6 flex items-center gap-4">
-              <span className="label-mono text-emerald">
-                {String(activeIndex + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
-              </span>
-              <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-line-soft">
-                <div
-                  ref={progressBarRef}
-                  className="h-full origin-left scale-x-0 bg-gradient-to-r from-emerald to-emerald-deep shadow-[0_0_12px_rgba(0,229,160,0.8)]"
-                />
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => jumpToProject(activeIndex - 1)}
-                  disabled={activeIndex === 0}
-                  aria-label="Previous project"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line bg-card/80 text-paper transition-colors hover:border-emerald hover:text-emerald disabled:cursor-not-allowed disabled:opacity-35"
-                >
-                  <ArrowLeft size={14} aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => jumpToProject(activeIndex + 1)}
-                  disabled={activeIndex === projects.length - 1}
-                  aria-label="Next project"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line bg-card/80 text-paper transition-colors hover:border-emerald hover:text-emerald disabled:cursor-not-allowed disabled:opacity-35"
-                >
-                  <ArrowRight size={14} aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          </>
-        ) : (
-          <div className="container-x mt-12 space-y-8">
-            {projects.map((project, idx) => (
-              <Reveal key={project.slug} delay={idx * 0.08}>
-                <ProjectCard project={project} onSelect={setSelected} />
-              </Reveal>
-            ))}
-          </div>
-        )}
       </div>
 
-      {/* Project Overview Modal — portaled to body so fixed positioning is always viewport-relative */}
+      {/* Project Overview Modal — portaled to body */}
       {typeof document !== "undefined" &&
         createPortal(
           <AnimatePresence>
@@ -621,7 +475,7 @@ export default function Projects() {
                   exit={{ opacity: 0, y: 12, scale: 0.97 }}
                   transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
                   onClick={(e) => e.stopPropagation()}
-                  className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-cyan/35 bg-card shadow-[0_24px_80px_rgba(0,0,0,0.8)]"
+                  className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-emerald/35 bg-card shadow-[0_24px_80px_rgba(0,0,0,0.8)]"
                 >
                   <div className="relative h-56 w-full border-b border-line-soft bg-ink sm:h-64">
                     <ProjectVisual project={selected} hovered={false} mouse={{ x: 0.5, y: 0.5 }} />
@@ -629,7 +483,7 @@ export default function Projects() {
                       type="button"
                       onClick={() => setSelected(null)}
                       aria-label="Close project details"
-                      className="absolute right-4 top-4 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-ink/80 text-paper backdrop-blur-md transition-colors hover:border-cyan hover:text-cyan"
+                      className="absolute right-4 top-4 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-ink/80 text-paper backdrop-blur-md transition-colors hover:border-emerald hover:text-emerald"
                     >
                       <X size={16} />
                     </button>
@@ -637,7 +491,7 @@ export default function Projects() {
 
                   <div className="p-7 sm:p-8">
                     <div className="flex items-center justify-between gap-4">
-                      <span className="label-mono text-cyan">Project {selected.number}</span>
+                      <span className="label-mono text-emerald">Project {selected.number}</span>
                       <span className="label-mono text-muted">{selected.tagline}</span>
                     </div>
 
@@ -701,7 +555,7 @@ export default function Projects() {
                       <button
                         type="button"
                         onClick={() => setSelected(null)}
-                        className="rounded-full border border-line px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted transition-colors hover:border-cyan/50 hover:text-paper"
+                        className="rounded-full border border-line px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted transition-colors hover:border-emerald/50 hover:text-paper"
                       >
                         Close
                       </button>

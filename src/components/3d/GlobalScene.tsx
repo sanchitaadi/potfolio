@@ -124,12 +124,12 @@ export default function GlobalScene() {
             />
 
             <ParticleUniverse
-              count={isDesktop ? 5400 : 1800}
+              count={isDesktop ? 1400 : 550}
               scrollRef={scrollRef}
               pointerRef={pointerRef}
             />
 
-            <FloatingShapes count={isDesktop ? 28 : 12} />
+            <FloatingShapes count={isDesktop ? 18 : 8} />
 
             {isDesktop && !reducedMotion && (
               <EffectComposer multisampling={0}>

@@ -35,7 +35,7 @@ const FRAG = /* glsl */ `
   void main() {
     float dist = length(gl_PointCoord - vec2(0.5));
     if (dist > 0.5) discard;
-    float alpha = smoothstep(0.5, 0.05, dist) * 0.85;
+    float alpha = smoothstep(0.5, 0.1, dist) * 0.42;
     gl_FragColor = vec4(vColor, alpha);
   }
 `;
@@ -90,7 +90,7 @@ export default function ParticleUniverse({
       col[i * 3 + 1] = c.g;
       col[i * 3 + 2] = c.b;
 
-      scl[i] = 0.6 + rand() * 1.9;
+      scl[i] = 0.45 + rand() * 1.15;
     }
 
     return { positions: pos, colors: col, scales: scl };
