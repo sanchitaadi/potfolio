@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useIntro } from "@/components/providers/IntroProvider";
 import { lockScroll } from "@/lib/scroll";
 import { EASE_IN_OUT, EASE_OUT_EXPO } from "@/lib/motion";
@@ -14,6 +14,12 @@ export default function Loader() {
   const [visible, setVisible] = useState(true);
   const [progress, setProgress] = useState(0);
 
+  const dismiss = useCallback(() => {
+    setVisible(false);
+    markReady();
+    lockScroll(false);
+  }, [markReady]);
+
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let seen = false;
@@ -24,7 +30,7 @@ export default function Loader() {
       /* ignore */
     }
 
-    const duration = reduced ? 120 : seen ? 550 : 1600;
+    const duration = reduced ? 100 : seen ? 450 : 1350;
     lockScroll(true);
 
     let raf = 0;
@@ -36,9 +42,7 @@ export default function Loader() {
       if (t < 1) {
         raf = requestAnimationFrame(step);
       } else {
-        setVisible(false);
-        markReady();
-        lockScroll(false);
+        dismiss();
       }
     };
     raf = requestAnimationFrame(step);
@@ -47,7 +51,7 @@ export default function Loader() {
       cancelAnimationFrame(raf);
       lockScroll(false);
     };
-  }, [markReady]);
+  }, [dismiss]);
 
   const letters = `${profile.logo.first}.${profile.logo.second}`.split("");
 
@@ -59,13 +63,23 @@ export default function Loader() {
           className="fixed inset-0 z-[100] flex flex-col bg-ink"
           initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
           exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
-          transition={{ duration: 0.9, ease: EASE_IN_OUT }}
+          transition={{ duration: 0.75, ease: EASE_IN_OUT }}
           role="status"
           aria-live="polite"
           aria-label="Loading portfolio"
         >
           <div className="pointer-events-none absolute inset-0 bg-grid opacity-35 mask-radial-fade" />
-          <div className="pointer-events-none absolute left-1/2 top-1/2 h-[42vmax] w-[42vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-cyan/15 via-violet/15 to-magenta/10 blur-[120px]" />
+          <div className="pointer-events-none absolute left-1/2 top-1/2 h-[42vmax] w-[42vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald/10 blur-[120px]" />
+
+          <div className="container-x relative flex justify-end pt-6">
+            <button
+              type="button"
+              onClick={dismiss}
+              className="label-mono rounded-full border border-line bg-card/80 px-4 py-1.5 text-muted transition-colors hover:border-emerald hover:text-emerald"
+            >
+              Skip →
+            </button>
+          </div>
 
           <div className="relative flex flex-1 items-center justify-center px-6">
             <p
@@ -78,7 +92,7 @@ export default function Loader() {
                   className={ch === "." ? "text-gradient-emerald" : undefined}
                   initial={{ y: "115%" }}
                   animate={{ y: "0%" }}
-                  transition={{ duration: 0.85, delay: 0.04 + i * 0.03, ease: EASE_OUT_EXPO }}
+                  transition={{ duration: 0.75, delay: 0.03 + i * 0.025, ease: EASE_OUT_EXPO }}
                 >
                   {ch}
                 </motion.span>
@@ -98,7 +112,7 @@ export default function Loader() {
 
           <div className="absolute bottom-0 left-0 h-[2px] w-full bg-line-soft">
             <div
-              className="h-full bg-gradient-to-r from-cyan via-violet to-magenta shadow-[0_0_20px_rgba(34,211,238,0.8)]"
+              className="h-full bg-gradient-to-r from-emerald to-emerald-deep shadow-[0_0_20px_rgba(0,229,160,0.8)]"
               style={{ width: `${progress}%` }}
             />
           </div>

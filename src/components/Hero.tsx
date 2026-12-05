@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Download } from "lucide-react";
 import { useRef } from "react";
 import { useIntro } from "@/components/providers/IntroProvider";
 import { SocialIcon } from "@/components/ui/Icons";
@@ -139,7 +139,7 @@ export default function Hero() {
               <button
                 type="button"
                 onClick={() => scrollToSection("contact")}
-                className="group inline-flex items-center gap-2.5 rounded-full border border-line bg-card/70 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-paper backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan/60 hover:text-cyan"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-line bg-card/70 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-paper backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald/60 hover:text-emerald"
               >
                 Let&apos;s Connect
                 <ArrowUpRight
@@ -148,6 +148,21 @@ export default function Hero() {
                   aria-hidden="true"
                 />
               </button>
+            </Magnetic>
+
+            <Magnetic>
+              <a
+                href={profile.resumeUrl}
+                download="Aadi_Arora_Resume.pdf"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-emerald/35 bg-emerald/10 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-emerald backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald hover:text-ink"
+              >
+                <Download
+                  size={15}
+                  className="transition-transform duration-300 group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                />
+                Resume
+              </a>
             </Magnetic>
           </motion.div>
 

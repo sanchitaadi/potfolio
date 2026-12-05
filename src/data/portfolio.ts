@@ -93,12 +93,15 @@ export interface Project {
   tech: string[];
   liveUrl: string;
   githubUrl: string;
+  /** Screenshot path in /public/projects/ — swap anytime. */
   image: string;
+  /** Optional demo video (.mp4/.webm) path in /public/projects/ — takes precedence over image. */
+  video?: string;
   preview: ProjectPreviewKind;
   year?: string;
 }
 
-export type TimelineKind = "education" | "experience" | "internship" | "projects" | "learning";
+export type TimelineKind = "education" | "experience" | "internship" | "projects";
 
 export interface TimelineEntry {
   kind: TimelineKind;
@@ -107,7 +110,9 @@ export interface TimelineEntry {
   organization: string;
   location?: string;
   description: string;
+  coursework?: string;
   highlights?: string[];
+  projectLinks?: { label: string; targetId: string }[];
   link?: { label: string; href: string };
 }
 
@@ -123,13 +128,14 @@ export const profile = {
   role: "Full Stack Developer",
   location: "Ghaziabad, India",
   email: "aadiarora634@gmail.com",
+  resumeUrl: "/Aadi_Arora_Resume.pdf",
   availability: "Available for opportunities",
   isAvailable: true,
   heroIntro:
     "Hi, I'm Aadi Arora — a Full Stack Developer crafting modern, scalable, and visually engaging digital experiences.",
-  siteUrl: "https://aadiarora.vercel.app",
+  siteUrl: "https://potfolio-iota-beryl.vercel.app",
   seoDescription:
-    "Aadi Arora — Full Stack Developer building modern, scalable and visually engaging web experiences with Next.js, TypeScript and more.",
+    "Aadi Arora — Full Stack Developer building modern, scalable and visually engaging web experiences with Next.js, TypeScript and Three.js.",
 };
 
 /* -------------------------------------------------------------------------- */
@@ -138,7 +144,12 @@ export const profile = {
 
 export const socials: SocialLink[] = [
   { key: "github", label: "GitHub", href: "https://github.com/sanchitaadi", handle: "@sanchitaadi" },
-  { key: "linkedin", label: "LinkedIn", href: "", handle: "" },
+  {
+    key: "linkedin",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com", // TODO: replace with your /in/your-handle URL
+    handle: "Connect on LinkedIn",
+  },
   { key: "instagram", label: "Instagram", href: "", handle: "" },
   { key: "email", label: "Email", href: `mailto:${profile.email}`, handle: profile.email },
 ];
@@ -200,8 +211,21 @@ export const about = {
 };
 
 /* -------------------------------------------------------------------------- */
-/*  SKILLS — no proficiency percentages by design                             */
+/*  SKILLS — Top 10 primary + "Also familiar with" tags                       */
 /* -------------------------------------------------------------------------- */
+
+export const primarySkills: Skill[] = [
+  { name: "Next.js", icon: "nextjs" },
+  { name: "React", icon: "react" },
+  { name: "TypeScript", icon: "typescript" },
+  { name: "JavaScript", icon: "javascript" },
+  { name: "Tailwind CSS", icon: "tailwind" },
+  { name: "Three.js", icon: "threejs" },
+  { name: "Node.js", icon: "nodejs" },
+  { name: "Python", icon: "python" },
+  { name: "Supabase", icon: "supabase" },
+  { name: "MySQL", icon: "mysql" },
+];
 
 export const skillCategories: SkillCategory[] = [
   {
@@ -277,7 +301,7 @@ export const skillCategories: SkillCategory[] = [
 ];
 
 /* -------------------------------------------------------------------------- */
-/*  PROJECTS                                                                  */
+/*  PROJECTS — data array with swappable image/video slots + URLs             */
 /* -------------------------------------------------------------------------- */
 
 export const projects: Project[] = [
@@ -293,7 +317,8 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
     liveUrl: "",
     githubUrl: "https://github.com/sanchitaadi/flatmate",
-    image: "",
+    image: "/projects/nestmate.svg",
+    video: "",
     preview: "nestmate",
   },
   {
@@ -308,7 +333,8 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Leaflet", "OpenStreetMap"],
     liveUrl: "",
     githubUrl: "",
-    image: "",
+    image: "/projects/ner-safe.svg",
+    video: "",
     preview: "nersafe",
   },
   {
@@ -323,7 +349,8 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "PHP", "MySQL", "REST APIs"],
     liveUrl: "",
     githubUrl: "https://github.com/sanchitaadi/foodproduct",
-    image: "",
+    image: "/projects/peachy-plate.svg",
+    video: "",
     preview: "peachy",
   },
   {
@@ -338,7 +365,8 @@ export const projects: Project[] = [
     tech: ["Python", "Ollama", "Vosk", "pyttsx3"],
     liveUrl: "",
     githubUrl: "",
-    image: "",
+    image: "/projects/grammi.svg",
+    video: "",
     preview: "grammi",
   },
   {
@@ -353,7 +381,8 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
     liveUrl: "",
     githubUrl: "https://github.com/sanchitaadi/apex-2-base",
-    image: "",
+    image: "/projects/apex.svg",
+    video: "",
     preview: "apex",
   },
   {
@@ -368,7 +397,8 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Supabase"],
     liveUrl: "https://hypefault-phi.vercel.app",
     githubUrl: "https://github.com/sanchitaadi/hypefault",
-    image: "",
+    image: "/projects/hypefault.svg",
+    video: "",
     preview: "hypefault",
   },
   {
@@ -383,37 +413,28 @@ export const projects: Project[] = [
     tech: ["Python", "Next.js", "Ollama", "WebSockets", "SQLite"],
     liveUrl: "",
     githubUrl: "https://github.com/sanchitaadi/zerotrace",
-    image: "",
+    image: "/projects/zerotrace.svg",
+    video: "",
     preview: "zerotrace",
   },
 ];
 
 /* -------------------------------------------------------------------------- */
-/*  JOURNEY / TIMELINE                                                        */
+/*  NOW + TIMELINE (newest-first)                                             */
 /* -------------------------------------------------------------------------- */
+
+export const nowLearning = {
+  badge: "Now",
+  title: "Currently Learning",
+  description:
+    "Deepening fundamentals and expanding into new areas of software engineering.",
+  topics: ["Advanced Next.js", "Backend Development", "System Design", "AI & Machine Learning"],
+};
 
 export const timeline: TimelineEntry[] = [
   {
-    kind: "learning",
-    period: "Ongoing",
-    title: "Currently Learning",
-    organization: "",
-    description:
-      "Deepening fundamentals and expanding into new areas of software engineering.",
-    highlights: ["Advanced Next.js", "Backend Development", "System Design", "AI & Machine Learning"],
-  },
-  {
-    kind: "projects",
-    period: "2026",
-    title: "Independent Development Projects",
-    organization: "Personal work",
-    description:
-      "Designing and building full stack products — NestMate, NER-SAFE, Peachy Plate, Grammi, Apex Public School, HypeFault, and ZeroTrace AI — from idea to working application.",
-    highlights: ["Next.js", "Supabase", "Python & AI", "PHP & MySQL"],
-  },
-  {
     kind: "experience",
-    period: "Apr 2026 — Present",
+    period: "Apr 2026 – Present",
     title: "Website Designer",
     organization: "Winoraa Global Events and Experiences",
     location: "Ghaziabad, India",
@@ -423,16 +444,36 @@ export const timeline: TimelineEntry[] = [
     link: { label: "winoraaglobal.com", href: "https://www.winoraaglobal.com/" },
   },
   {
+    kind: "projects",
+    period: "2026 – Present",
+    title: "Independent Development Projects",
+    organization: "Personal work",
+    description:
+      "Designing and building full stack products from idea to working application.",
+    projectLinks: [
+      { label: "NestMate", targetId: "project-nestmate" },
+      { label: "NER-SAFE", targetId: "project-ner-safe" },
+      { label: "Peachy Plate", targetId: "project-peachy-plate" },
+      { label: "Grammi", targetId: "project-grammi" },
+      { label: "Apex Public School", targetId: "project-apex-public-school" },
+      { label: "HypeFault", targetId: "project-hypefault" },
+      { label: "ZeroTrace AI", targetId: "project-zerotrace-ai" },
+    ],
+    highlights: ["Next.js", "Supabase", "Python & AI", "PHP & MySQL"],
+  },
+  {
     kind: "education",
-    period: "Expected 2028",
+    period: "2025 – 2028",
     title: "Bachelor of Computer Applications (BCA)",
     organization: "Jagannath International Management School (JIMS)",
     location: "New Delhi, India",
     description: "Undergraduate studies in computer applications and software development.",
+    coursework:
+      "Coursework: DSA & OOP, DBMS, Operating Systems, Computer Networks, Software Engineering, Python & C++",
   },
   {
     kind: "education",
-    period: "Completed 2025",
+    period: "2025",
     title: "High School",
     organization: "Khaitan Public School",
     location: "Ghaziabad, Uttar Pradesh",

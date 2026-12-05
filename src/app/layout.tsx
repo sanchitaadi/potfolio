@@ -5,6 +5,7 @@ import { profile } from "@/data/portfolio";
 import { IntroProvider } from "@/components/providers/IntroProvider";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import Loader from "@/components/Loader";
+import CustomCursor from "@/components/CustomCursor";
 import ScrollProgress from "@/components/ScrollProgress";
 
 const syne = Syne({
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <SmoothScroll />
           <Loader />
           <ScrollProgress />
+          <CustomCursor />
           <div className="noise" aria-hidden="true" />
           {children}
         </IntroProvider>
