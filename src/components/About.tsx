@@ -27,7 +27,7 @@ export default function About() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative z-10 overflow-hidden border-t border-line-soft bg-ink-2/55 py-24 backdrop-blur-[2px] sm:py-32"
+      className="relative z-10 overflow-hidden border-t border-line-soft bg-ink-2/55 py-24 sm:py-32"
     >
       {/* Parallax giant outlined typography */}
       <motion.div

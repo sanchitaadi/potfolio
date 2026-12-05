@@ -107,7 +107,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative z-10 overflow-hidden border-t border-line-soft bg-ink-2/60 py-12 backdrop-blur-[2px] sm:py-16"
+      className="relative z-10 overflow-hidden border-t border-line-soft bg-ink-2/60 py-12 sm:py-16"
     >
       <div
         className="pointer-events-none absolute -right-24 bottom-0 h-[440px] w-[440px] rounded-full bg-emerald/[0.08] blur-[150px]"

@@ -77,7 +77,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="relative z-10 overflow-hidden border-t border-line-soft bg-ink/55 py-20 backdrop-blur-[2px] sm:py-28"
+      className="relative z-10 overflow-hidden border-t border-line-soft bg-ink/55 py-20 sm:py-28"
     >
       <div className="container-x relative z-10">
         <SectionHeading

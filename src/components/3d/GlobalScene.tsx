@@ -1,7 +1,6 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Bloom, EffectComposer, Noise } from "@react-three/postprocessing";
 import { Component, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
 import { useReducedMotion } from "framer-motion";
@@ -111,7 +110,6 @@ export default function GlobalScene() {
             antialias: false,
             alpha: false,
             powerPreference: "high-performance",
-            toneMapping: THREE.NoToneMapping,
           }}
         >
           <Suspense fallback={null}>
@@ -134,18 +132,6 @@ export default function GlobalScene() {
             />
 
             <FloatingShapes count={isDesktop ? 14 : 8} />
-
-            {isDesktop && !reducedMotion && (
-              <EffectComposer multisampling={0}>
-                <Bloom
-                  intensity={0.28}
-                  luminanceThreshold={0.92}
-                  luminanceSmoothing={0.85}
-                  mipmapBlur
-                />
-                <Noise opacity={0.024} />
-              </EffectComposer>
-            )}
           </Suspense>
         </Canvas>
       </WebGLErrorBoundary>
