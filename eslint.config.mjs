@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Archived code from the previous version of the portfolio.
+    "_legacy/**",
   ]),
 ]);
 
