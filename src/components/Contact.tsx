@@ -107,7 +107,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative z-10 overflow-hidden border-t border-line-soft bg-ink-2/60 py-14 backdrop-blur-[2px] sm:py-20"
+      className="relative z-10 overflow-hidden border-t border-line-soft bg-ink-2/60 py-12 backdrop-blur-[2px] sm:py-16"
     >
       <div
         className="pointer-events-none absolute -right-24 bottom-0 h-[440px] w-[440px] rounded-full bg-emerald/[0.08] blur-[150px]"
@@ -124,7 +124,7 @@ export default function Contact() {
           aside={<p className="text-sm leading-relaxed text-muted">{contact.text}</p>}
         />
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Column — Direct Channels */}
           <Reveal delay={0.08} className="min-w-0 space-y-6 lg:col-span-5">
             <div className="rounded-3xl border border-line bg-card/80 p-7 sm:p-8">

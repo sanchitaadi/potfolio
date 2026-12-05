@@ -21,4 +21,4 @@ export const lineReveal: Variants = {
   show: { y: "0%", transition: { duration: 1.1, ease: EASE_OUT_EXPO } },
 };
 
-export const VIEWPORT_ONCE = { once: true, margin: "0px 0px -12% 0px" } as const;
+export const VIEWPORT_ONCE = { once: true, amount: 0.05 } as const;

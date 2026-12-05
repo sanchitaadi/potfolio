@@ -32,6 +32,10 @@ export default function SmoothScroll() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    document.fonts?.ready.then(() => {
+      ScrollTrigger.refresh();
+    });
+
     return () => {
       gsap.ticker.remove(tick);
       lenis.destroy();

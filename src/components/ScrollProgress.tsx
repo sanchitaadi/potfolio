@@ -33,6 +33,7 @@ export default function ScrollProgress() {
   }, []);
 
   const current = SECTION_TITLES.find((s) => s.id === active) ?? SECTION_TITLES[0];
+  const hideOnBottom = active === "contact" || progress > 0.9;
 
   return (
     <>
@@ -47,9 +48,11 @@ export default function ScrollProgress() {
         />
       </div>
 
-      {/* Bottom-right floating section counter */}
+      {/* Bottom-right floating section counter — hidden on Contact/Footer so it never overlaps content */}
       <div
-        className="pointer-events-none fixed bottom-6 right-6 z-40 hidden items-center gap-3 rounded-full border border-line bg-ink/80 px-4 py-2 backdrop-blur-xl lg:flex"
+        className={`pointer-events-none fixed bottom-6 right-6 z-40 hidden items-center gap-3 rounded-full border border-line bg-ink/80 px-4 py-2 backdrop-blur-xl transition-opacity duration-300 lg:flex ${
+          hideOnBottom ? "opacity-0" : "opacity-100"
+        }`}
         aria-hidden="true"
       >
         <span className="label-mono text-cyan">{current.num}</span>
