@@ -1,9 +1,20 @@
 "use client";
 
-import Image from "next/image";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Cpu,
+  GraduationCap,
+  Layers,
+  MapPin,
+  Mic,
+  ShieldCheck,
+  ShoppingBag,
+  Users,
+  X,
+  Zap,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Reveal from "@/components/ui/Reveal";
@@ -11,7 +22,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import TiltCard from "@/components/ui/TiltCard";
 import Magnetic from "@/components/ui/Magnetic";
 import { SocialIcon } from "@/components/ui/Icons";
-import { projects, type Project } from "@/data/portfolio";
+import { projects, type Project, type ProjectPreviewKind } from "@/data/portfolio";
 import { EASE_OUT_EXPO } from "@/lib/motion";
 import { lockScroll } from "@/lib/scroll";
 
@@ -30,25 +41,261 @@ function ProjectVisual({
 }) {
   return (
     <div className="relative h-full w-full overflow-hidden">
-      {project.video ? (
-        <video
-          src={project.video}
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-      ) : (
-        <Image
-          src={project.image}
-          alt={`${project.title} preview`}
-          fill
-          sizes="(min-width: 1024px) 540px, 100vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-      )}
+      <GeneratedPreview kind={project.preview} title={project.title} />
       <ProjectDistortion hovered={hovered} mouse={mouse} />
+    </div>
+  );
+}
+
+function GeneratedPreview({ kind, title }: { kind: ProjectPreviewKind; title: string }) {
+  if (kind === "nestmate") {
+    return (
+      <div
+        aria-label={`${title} interface preview`}
+        className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#071510] via-ink-2 to-[#040907] p-6 transition-transform duration-700 ease-out group-hover:scale-105"
+      >
+        <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-emerald/15 blur-3xl" />
+        <div className="flex items-center justify-between">
+          <span className="label-mono inline-flex items-center gap-2 rounded-full border border-emerald/30 bg-emerald/10 px-3 py-1 text-emerald">
+            <Users size={12} aria-hidden="true" />
+            Flatmate Matching
+          </span>
+          <span className="label-mono text-muted">7-Factor Score</span>
+        </div>
+
+        <div className="my-auto grid gap-3 py-4">
+          {[
+            { name: "Compatible Match", meta: "Lifestyle • Budget • Location", badge: "Match" },
+            { name: "Verified Listing", meta: "Zero-brokerage • Mutual consent", badge: "Verified" },
+          ].map((row) => (
+            <div
+              key={row.name}
+              className="flex items-center justify-between rounded-xl border border-line bg-card/90 px-4 py-3 backdrop-blur-sm"
+            >
+              <div>
+                <p className="text-sm font-semibold text-paper">{row.name}</p>
+                <p className="text-xs text-muted">{row.meta}</p>
+              </div>
+              <span className="label-mono rounded-full border border-emerald/30 bg-emerald/10 px-2.5 py-1 text-[10px] text-emerald">
+                {row.badge}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex items-center justify-between border-t border-line-soft pt-3 text-xs text-muted">
+          <span>Next.js + Supabase</span>
+          <span className="text-emerald">NestMate UI</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "nersafe") {
+    return (
+      <div
+        aria-label={`${title} interface preview`}
+        className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#071310] via-ink-2 to-[#050706] p-6 transition-transform duration-700 ease-out group-hover:scale-105"
+      >
+        <div className="pointer-events-none absolute inset-0 bg-grid opacity-45" />
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-52 w-52 -translate-x-1/2 -translate-y-1/2 rounded-full border border-emerald/20" />
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full border border-emerald/35" />
+
+        <div className="relative flex items-center justify-between">
+          <span className="label-mono inline-flex items-center gap-2 rounded-full border border-emerald/30 bg-emerald/10 px-3 py-1 text-emerald">
+            <MapPin size={12} aria-hidden="true" />
+            North East India GIS
+          </span>
+          <span className="label-mono text-muted">Leaflet + OSM</span>
+        </div>
+
+        <div className="relative my-auto flex items-center justify-center py-6">
+          <div className="relative flex items-center gap-3 rounded-2xl border border-emerald/35 bg-ink/85 px-4 py-3 backdrop-blur-md">
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald animate-pulse-dot" />
+            <div>
+              <p className="text-xs font-semibold text-paper">Landslide Risk Monitor</p>
+              <p className="text-[11px] text-muted">Early warning &amp; terrain alerts</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative flex items-center justify-between border-t border-line-soft pt-3 text-xs text-muted">
+          <span>Interactive Map Layer</span>
+          <span className="text-emerald">NER-SAFE</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "grammi") {
+    return (
+      <div
+        aria-label={`${title} interface preview`}
+        className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#061812] via-ink-2 to-[#040706] p-6 transition-transform duration-700 ease-out group-hover:scale-105"
+      >
+        <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-emerald/15 blur-3xl" />
+        <div className="flex items-center justify-between">
+          <span className="label-mono inline-flex items-center gap-2 rounded-full border border-emerald/30 bg-emerald/10 px-3 py-1 text-emerald">
+            <Mic size={12} aria-hidden="true" />
+            Offline Voice &amp; Chat
+          </span>
+          <span className="label-mono text-muted">Ollama + Vosk</span>
+        </div>
+
+        <div className="my-auto space-y-2.5 py-4">
+          <div className="rounded-xl border border-line bg-card/90 px-4 py-3">
+            <p className="label-mono text-[10px] text-emerald">Local Pipeline</p>
+            <p className="mt-1 text-xs text-paper">Vosk STT → Ollama (qwen2.5:3b) → pyttsx3 TTS</p>
+          </div>
+          <div className="rounded-xl border border-line-soft bg-ink/80 px-4 py-2.5">
+            <p className="text-[11px] text-muted">100% air-gapped — zero cloud fallback</p>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between border-t border-line-soft pt-3 text-xs text-muted">
+          <span>Python Assistant</span>
+          <span className="text-emerald">Grammi Phase 1</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "apex") {
+    return (
+      <div
+        aria-label={`${title} interface preview`}
+        className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#071611] via-ink-2 to-[#050706] p-6 transition-transform duration-700 ease-out group-hover:scale-105"
+      >
+        <div className="pointer-events-none absolute -left-10 top-1/3 h-44 w-44 rounded-full bg-emerald/15 blur-3xl" />
+        <div className="flex items-center justify-between">
+          <span className="label-mono inline-flex items-center gap-2 rounded-full border border-emerald/30 bg-emerald/10 px-3 py-1 text-emerald">
+            <GraduationCap size={12} aria-hidden="true" />
+            School CMS Platform
+          </span>
+          <span className="label-mono text-muted">Next.js + Supabase</span>
+        </div>
+
+        <div className="my-auto grid grid-cols-2 gap-3 py-4">
+          <div className="rounded-xl border border-line bg-card/90 p-3.5">
+            <p className="text-xs font-semibold text-paper">Admissions &amp; Notices</p>
+            <p className="mt-0.5 text-[11px] text-muted">Dynamic RLS-backed CMS</p>
+          </div>
+          <div className="rounded-xl border border-line bg-card/90 p-3.5">
+            <p className="text-xs font-semibold text-paper">Faculty &amp; Flipbooks</p>
+            <p className="mt-0.5 text-[11px] text-muted">Supabase Storage + PDF</p>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between border-t border-line-soft pt-3 text-xs text-muted">
+          <span>Dynamic School Portal</span>
+          <span className="text-emerald">Apex Public School</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "zerotrace") {
+    return (
+      <div
+        aria-label={`${title} interface preview`}
+        className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#061812] via-ink-2 to-[#040706] p-6 transition-transform duration-700 ease-out group-hover:scale-105"
+      >
+        <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" />
+        <div className="relative flex items-center justify-between">
+          <span className="label-mono inline-flex items-center gap-2 rounded-full border border-emerald/30 bg-emerald/10 px-3 py-1 text-emerald">
+            <ShieldCheck size={12} aria-hidden="true" />
+            Cyber Ops Command
+          </span>
+          <span className="label-mono text-muted">Multi-Agent AI</span>
+        </div>
+
+        <div className="relative my-auto space-y-2.5 py-4">
+          <div className="flex items-center justify-between rounded-xl border border-line bg-card/90 px-4 py-3">
+            <div className="flex items-center gap-2.5">
+              <Cpu size={15} className="text-emerald" aria-hidden="true" />
+              <span className="text-xs font-semibold text-paper">Recon • Network • Web • Endpoint</span>
+            </div>
+            <span className="label-mono text-[10px] text-emerald">Active</span>
+          </div>
+          <div className="rounded-xl border border-line-soft bg-ink/85 px-4 py-2.5">
+            <p className="text-[11px] text-muted">Natural-language planning + HTML/JSON audit reports</p>
+          </div>
+        </div>
+
+        <div className="relative flex items-center justify-between border-t border-line-soft pt-3 text-xs text-muted">
+          <span>Ollama + WebSockets + SQLite</span>
+          <span className="text-emerald">ZeroTrace AI</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "hypefault") {
+    return (
+      <div
+        aria-label={`${title} interface preview`}
+        className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#071611] via-ink-2 to-[#040706] p-6 transition-transform duration-700 ease-out group-hover:scale-105"
+      >
+        <div className="pointer-events-none absolute -right-10 -bottom-10 h-44 w-44 rounded-full bg-emerald/15 blur-3xl" />
+        <div className="flex items-center justify-between">
+          <span className="label-mono inline-flex items-center gap-2 rounded-full border border-emerald/30 bg-emerald/10 px-3 py-1 text-emerald">
+            <Zap size={12} aria-hidden="true" />
+            Streetwear Storefront
+          </span>
+          <span className="label-mono text-muted">GSAP + Lenis</span>
+        </div>
+
+        <div className="my-auto grid grid-cols-2 gap-3 py-4">
+          <div className="rounded-xl border border-line bg-card/90 p-3.5">
+            <p className="text-xs font-semibold text-paper">Drop Catalog</p>
+            <p className="mt-0.5 text-[11px] text-muted">Swiper + Supabase</p>
+          </div>
+          <div className="rounded-xl border border-line bg-card/90 p-3.5">
+            <p className="text-xs font-semibold text-paper">Motion UI</p>
+            <p className="mt-0.5 text-[11px] text-muted">Scroll choreography</p>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between border-t border-line-soft pt-3 text-xs text-muted">
+          <span>Next.js Apparel Brand</span>
+          <span className="text-emerald">HypeFault</span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      aria-label={`${title} interface preview`}
+      className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0c1a14] via-ink-2 to-[#050706] p-6 transition-transform duration-700 ease-out group-hover:scale-105"
+    >
+      <div className="pointer-events-none absolute -bottom-10 -left-10 h-44 w-44 rounded-full bg-emerald/15 blur-3xl" />
+
+      <div className="flex items-center justify-between">
+        <span className="label-mono inline-flex items-center gap-2 rounded-full border border-emerald/25 bg-emerald/10 px-3 py-1 text-emerald">
+          <ShoppingBag size={12} aria-hidden="true" />
+          Storefront &amp; Admin
+        </span>
+        <span className="label-mono text-muted">PHP + MySQL</span>
+      </div>
+
+      <div className="my-auto grid grid-cols-2 gap-3 py-4">
+        <div className="rounded-xl border border-line bg-card/90 p-3.5">
+          <Layers size={16} className="mb-2 text-emerald" aria-hidden="true" />
+          <p className="text-xs font-semibold text-paper">Catalog Engine</p>
+          <p className="mt-0.5 text-[11px] text-muted">Products &amp; categories</p>
+        </div>
+        <div className="rounded-xl border border-line bg-card/90 p-3.5">
+          <ShoppingBag size={16} className="mb-2 text-emerald" aria-hidden="true" />
+          <p className="text-xs font-semibold text-paper">Admin Panel</p>
+          <p className="mt-0.5 text-[11px] text-muted">Inventory &amp; orders</p>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between border-t border-line-soft pt-3 text-xs text-muted">
+        <span>Next.js E-Commerce</span>
+        <span className="text-emerald">Peachy Plate</span>
+      </div>
     </div>
   );
 }
@@ -82,7 +329,7 @@ function ProjectCard({
           }}
           className="grid items-stretch lg:grid-cols-12"
         >
-          {/* Screenshot / Video Slot + WebGL Ripple Shader */}
+          {/* Code-Rendered Emerald UI Preview + WebGL Ripple Shader */}
           <div className="relative min-h-[240px] overflow-hidden border-b border-line-soft bg-ink sm:min-h-[300px] lg:col-span-5 lg:border-b-0 lg:border-r">
             <ProjectVisual project={project} hovered={hovered} mouse={mouse} />
           </div>
