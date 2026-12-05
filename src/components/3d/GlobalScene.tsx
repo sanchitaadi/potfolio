@@ -1,8 +1,6 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Bloom, ChromaticAberration, EffectComposer, Vignette } from "@react-three/postprocessing";
-import { BlendFunction } from "postprocessing";
 import { Component, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
 import { useReducedMotion } from "framer-motion";
@@ -124,30 +122,12 @@ export default function GlobalScene() {
             />
 
             <ParticleUniverse
-              count={isDesktop ? 1400 : 550}
+              count={isDesktop ? 950 : 550}
               scrollRef={scrollRef}
               pointerRef={pointerRef}
             />
 
-            <FloatingShapes count={isDesktop ? 18 : 8} />
-
-            {isDesktop && !reducedMotion && (
-              <EffectComposer multisampling={0}>
-                <Bloom
-                  intensity={0.32}
-                  luminanceThreshold={0.85}
-                  luminanceSmoothing={0.8}
-                  mipmapBlur
-                />
-                <ChromaticAberration
-                  blendFunction={BlendFunction.NORMAL}
-                  offset={new THREE.Vector2(0.0005, 0.0005)}
-                  radialModulation={false}
-                  modulationOffset={0.15}
-                />
-                <Vignette eskil={false} offset={0.22} darkness={0.65} />
-              </EffectComposer>
-            )}
+            <FloatingShapes count={isDesktop ? 14 : 8} />
           </Suspense>
         </Canvas>
       </WebGLErrorBoundary>
