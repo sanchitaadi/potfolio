@@ -1,11 +1,24 @@
 "use client";
 
-import Image from "next/image";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, Cpu, GraduationCap, Layers, MapPin, Mic, ShieldCheck, ShoppingBag, Users, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Cpu,
+  GraduationCap,
+  Layers,
+  MapPin,
+  Mic,
+  ShieldCheck,
+  ShoppingBag,
+  Users,
+  X,
+  Zap,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Reveal from "@/components/ui/Reveal";
@@ -33,17 +46,7 @@ function ProjectVisual({
 }) {
   return (
     <div className="relative h-full w-full overflow-hidden">
-      {project.image ? (
-        <Image
-          src={project.image}
-          alt={`${project.title} preview`}
-          fill
-          sizes="(min-width: 1024px) 560px, 100vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-      ) : (
-        <GeneratedPreview kind={project.preview} title={project.title} />
-      )}
+      <GeneratedPreview kind={project.preview} title={project.title} />
       <ProjectDistortion hovered={hovered} mouse={mouse} />
     </div>
   );
@@ -232,6 +235,40 @@ function GeneratedPreview({ kind, title }: { kind: ProjectPreviewKind; title: st
     );
   }
 
+  if (kind === "hypefault") {
+    return (
+      <div
+        aria-label={`${title} interface preview`}
+        className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#071611] via-ink-2 to-[#040706] p-6 transition-transform duration-700 ease-out group-hover:scale-105"
+      >
+        <div className="pointer-events-none absolute -right-10 -bottom-10 h-44 w-44 rounded-full bg-emerald/15 blur-3xl" />
+        <div className="flex items-center justify-between">
+          <span className="label-mono inline-flex items-center gap-2 rounded-full border border-emerald/30 bg-emerald/10 px-3 py-1 text-emerald">
+            <Zap size={12} aria-hidden="true" />
+            Streetwear Storefront
+          </span>
+          <span className="label-mono text-muted">GSAP + Lenis</span>
+        </div>
+
+        <div className="my-auto grid grid-cols-2 gap-3 py-4">
+          <div className="rounded-xl border border-line bg-card/90 p-3.5">
+            <p className="text-xs font-semibold text-paper">Drop Catalog</p>
+            <p className="mt-0.5 text-[11px] text-muted">Swiper + Supabase</p>
+          </div>
+          <div className="rounded-xl border border-line bg-card/90 p-3.5">
+            <p className="text-xs font-semibold text-paper">Motion UI</p>
+            <p className="mt-0.5 text-[11px] text-muted">Scroll choreography</p>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between border-t border-line-soft pt-3 text-xs text-muted">
+          <span>Next.js Apparel Brand</span>
+          <span className="text-emerald">HypeFault</span>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       aria-label={`${title} interface preview`}
@@ -284,7 +321,7 @@ function ProjectCard({
     <TiltCard
       max={5}
       className={`group overflow-hidden rounded-3xl border border-line bg-card/80 backdrop-blur-xl transition-colors duration-300 hover:border-cyan/55 ${
-        horizontal ? "w-[78vw] max-w-[920px] shrink-0" : "w-full"
+        horizontal ? "w-[min(76vw,820px)] shrink-0" : "w-full"
       }`}
     >
       <div
@@ -301,12 +338,20 @@ function ProjectCard({
         className="grid items-stretch lg:grid-cols-12"
       >
         {/* Visual Preview + WebGL Ripple Shader */}
-        <div className="relative min-h-[250px] overflow-hidden border-b border-line-soft bg-ink sm:min-h-[320px] lg:col-span-6 lg:border-b-0 lg:border-r">
+        <div
+          className={`relative overflow-hidden border-b border-line-soft bg-ink lg:col-span-5 lg:border-b-0 lg:border-r ${
+            horizontal ? "min-h-[210px]" : "min-h-[240px] sm:min-h-[300px]"
+          }`}
+        >
           <ProjectVisual project={project} hovered={hovered} mouse={mouse} />
         </div>
 
         {/* Info */}
-        <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-6">
+        <div
+          className={`flex flex-col justify-between lg:col-span-7 ${
+            horizontal ? "p-6 sm:p-7" : "p-7 sm:p-9"
+          }`}
+        >
           <div>
             <div className="flex items-center justify-between gap-4">
               <span className="label-mono text-cyan">Project {project.number}</span>
@@ -388,38 +433,71 @@ export default function Projects() {
   const useHorizontal = isDesktop && !reduced;
 
   const pinRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
+  const stRef = useRef<ScrollTrigger | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    if (!useHorizontal || !pinRef.current || !trackRef.current) return;
+    if (!useHorizontal || !pinRef.current || !viewportRef.current || !trackRef.current) return;
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
       const track = trackRef.current;
-      if (!track) return;
-      const getDistance = () => Math.max(0, track.scrollWidth - window.innerWidth + 120);
+      const viewport = viewportRef.current;
+      if (!track || !viewport) return;
 
-      gsap.to(track, {
+      const getDistance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+
+      const tween = gsap.to(track, {
         x: () => -getDistance(),
         ease: "none",
         scrollTrigger: {
           trigger: pinRef.current,
           pin: true,
-          scrub: 0.85,
-          end: () => `+=${getDistance()}`,
+          pinSpacing: true,
+          anticipatePin: 1,
+          scrub: 0.75,
+          start: "top top",
+          end: () => `+=${Math.max(400, getDistance())}`,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             if (progressBarRef.current) {
               progressBarRef.current.style.transform = `scaleX(${self.progress})`;
             }
+            const idx = Math.min(
+              projects.length - 1,
+              Math.max(0, Math.round(self.progress * (projects.length - 1))),
+            );
+            setActiveIndex(idx);
           },
         },
       });
+
+      stRef.current = tween.scrollTrigger ?? null;
     }, pinRef);
 
-    return () => ctx.revert();
+    const timer = setTimeout(() => ScrollTrigger.refresh(), 350);
+    const ro = new ResizeObserver(() => ScrollTrigger.refresh());
+    ro.observe(trackRef.current);
+
+    return () => {
+      clearTimeout(timer);
+      ro.disconnect();
+      stRef.current = null;
+      ctx.revert();
+    };
   }, [useHorizontal]);
+
+  function jumpToProject(index: number) {
+    const st = stRef.current;
+    if (!st) return;
+    const clamped = Math.max(0, Math.min(projects.length - 1, index));
+    const ratio = projects.length > 1 ? clamped / (projects.length - 1) : 0;
+    const targetY = st.start + ratio * (st.end - st.start);
+    window.scrollTo({ top: targetY, behavior: "smooth" });
+  }
 
   useEffect(() => {
     lockScroll(Boolean(selected));
@@ -439,7 +517,14 @@ export default function Projects() {
       id="projects"
       className="relative z-10 overflow-hidden border-t border-line-soft bg-ink-2/55"
     >
-      <div ref={pinRef} className={useHorizontal ? "flex min-h-screen flex-col justify-center py-20" : "py-24 sm:py-32"}>
+      <div
+        ref={pinRef}
+        className={
+          useHorizontal
+            ? "flex min-h-screen flex-col justify-center pb-8 pt-20"
+            : "py-24 sm:py-32"
+        }
+      >
         <div className="container-x">
           <SectionHeading
             id="projects-heading"
@@ -458,8 +543,8 @@ export default function Projects() {
 
         {useHorizontal ? (
           <>
-            <div className="mt-10 overflow-hidden pl-[clamp(1.25rem,4vw,3.5rem)]">
-              <div ref={trackRef} className="flex w-max items-stretch gap-8 pr-16">
+            <div ref={viewportRef} className="container-x mt-8 overflow-hidden">
+              <div ref={trackRef} className="flex w-max items-stretch gap-7 pr-8">
                 {projects.map((project) => (
                   <ProjectCard
                     key={project.slug}
@@ -471,10 +556,10 @@ export default function Projects() {
               </div>
             </div>
 
-            {/* Horizontal gallery scroll progress track */}
-            <div className="container-x mt-8 flex items-center gap-4">
+            {/* Horizontal gallery scroll progress + Prev/Next controls */}
+            <div className="container-x mt-6 flex items-center gap-4">
               <span className="label-mono text-emerald">
-                {String(projects.length).padStart(2, "0")} Projects
+                {String(activeIndex + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
               </span>
               <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-line-soft">
                 <div
@@ -482,7 +567,26 @@ export default function Projects() {
                   className="h-full origin-left scale-x-0 bg-gradient-to-r from-emerald to-emerald-deep shadow-[0_0_12px_rgba(0,229,160,0.8)]"
                 />
               </div>
-              <span className="label-mono text-muted">Scroll to Explore</span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => jumpToProject(activeIndex - 1)}
+                  disabled={activeIndex === 0}
+                  aria-label="Previous project"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line bg-card/80 text-paper transition-colors hover:border-emerald hover:text-emerald disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  <ArrowLeft size={14} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => jumpToProject(activeIndex + 1)}
+                  disabled={activeIndex === projects.length - 1}
+                  aria-label="Next project"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line bg-card/80 text-paper transition-colors hover:border-emerald hover:text-emerald disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  <ArrowRight size={14} aria-hidden="true" />
+                </button>
+              </div>
             </div>
           </>
         ) : (

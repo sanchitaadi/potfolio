@@ -368,7 +368,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Supabase"],
     liveUrl: "https://hypefault-phi.vercel.app",
     githubUrl: "https://github.com/sanchitaadi/hypefault",
-    image: "/projects/hypefault.png",
+    image: "",
     preview: "hypefault",
   },
   {
