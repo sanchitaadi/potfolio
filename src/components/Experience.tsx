@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Briefcase, Code2, GraduationCap, Sparkles } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { nowLearning, timeline, type TimelineKind } from "@/data/portfolio";
+import { timeline, type TimelineKind } from "@/data/portfolio";
 import { scrollToSection } from "@/lib/scroll";
 
 const KIND_META: Record<
@@ -18,6 +18,18 @@ const KIND_META: Record<
     nodeClass: string;
   }
 > = {
+  education: {
+    label: "Education",
+    icon: GraduationCap,
+    badgeClass: "border-emerald-deep/45 bg-emerald-deep/15 text-[#34d399]",
+    nodeClass: "border-emerald-deep bg-emerald-deep",
+  },
+  projects: {
+    label: "Projects",
+    icon: Code2,
+    badgeClass: "border-[#6dffd0]/35 bg-[#6dffd0]/10 text-[#6dffd0]",
+    nodeClass: "border-[#6dffd0] bg-[#6dffd0]",
+  },
   experience: {
     label: "Work",
     icon: Briefcase,
@@ -30,17 +42,11 @@ const KIND_META: Record<
     badgeClass: "border-emerald/40 bg-emerald/15 text-emerald",
     nodeClass: "border-emerald bg-emerald",
   },
-  projects: {
-    label: "Projects",
-    icon: Code2,
-    badgeClass: "border-[#6dffd0]/35 bg-[#6dffd0]/10 text-[#6dffd0]",
-    nodeClass: "border-[#6dffd0] bg-[#6dffd0]",
-  },
-  education: {
-    label: "Education",
-    icon: GraduationCap,
-    badgeClass: "border-emerald-deep/45 bg-emerald-deep/15 text-[#34d399]",
-    nodeClass: "border-emerald-deep bg-emerald-deep",
+  learning: {
+    label: "Now",
+    icon: Sparkles,
+    badgeClass: "border-emerald/50 bg-emerald/20 text-emerald",
+    nodeClass: "border-emerald bg-emerald",
   },
 };
 
@@ -94,41 +100,8 @@ export default function Experience() {
           }
         />
 
-        {/* Highlighted "Now" Card */}
-        <Reveal delay={0.08} className="mt-12">
-          <div className="relative overflow-hidden rounded-2xl border border-emerald/35 bg-gradient-to-r from-emerald/[0.08] via-card/85 to-card/85 p-6 backdrop-blur-md sm:p-7">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <span className="label-mono inline-flex items-center gap-2 rounded-full border border-emerald/50 bg-emerald/15 px-3 py-1 text-emerald">
-                  <Sparkles size={12} aria-hidden="true" />
-                  {nowLearning.badge}
-                </span>
-                <h3 className="font-display text-xl font-extrabold tracking-tight text-paper sm:text-2xl">
-                  {nowLearning.title}
-                </h3>
-              </div>
-              <span className="h-2 w-2 rounded-full bg-emerald animate-pulse-dot" aria-hidden="true" />
-            </div>
-
-            <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-              {nowLearning.description}
-            </p>
-
-            <div className="mt-4 flex flex-wrap gap-2">
-              {nowLearning.topics.map((topic) => (
-                <span
-                  key={topic}
-                  className="rounded-full border border-emerald/25 bg-ink/70 px-3.5 py-1 text-xs font-medium text-paper/90"
-                >
-                  {topic}
-                </span>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-
-        {/* Scroll-Drawn Vertical Timeline */}
-        <div ref={trackRef} className="relative mt-12 pl-7 sm:pl-10">
+        {/* Scroll-Drawn Vertical Timeline (Story order: oldest to newest) */}
+        <div ref={trackRef} className="relative mt-14 pl-7 sm:pl-10">
           <div
             className="absolute bottom-2 left-[11px] top-2 w-px bg-line-soft sm:left-[15px]"
             aria-hidden="true"
@@ -143,6 +116,7 @@ export default function Experience() {
             {timeline.map((entry, idx) => {
               const meta = KIND_META[entry.kind];
               const Icon = meta.icon;
+              const isNow = entry.kind === "learning";
 
               return (
                 <Reveal key={`${entry.title}-${idx}`} as="li" delay={idx * 0.08} className="relative">
@@ -154,7 +128,13 @@ export default function Experience() {
                     <span className={`h-2 w-2 rounded-full animate-pulse-dot ${meta.nodeClass}`} />
                   </span>
 
-                  <div className="group rounded-2xl border border-line bg-card/75 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-emerald/55 hover:shadow-[0_12px_36px_-12px_rgba(0,229,160,0.22)] sm:p-8">
+                  <div
+                    className={`group rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 hover:border-emerald/55 hover:shadow-[0_12px_36px_-12px_rgba(0,229,160,0.22)] sm:p-8 ${
+                      isNow
+                        ? "border-emerald/35 bg-gradient-to-r from-emerald/[0.08] via-card/85 to-card/85"
+                        : "border-line bg-card/75"
+                    }`}
+                  >
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <span
                         className={`label-mono inline-flex items-center gap-2 rounded-full border px-3 py-1 ${meta.badgeClass}`}

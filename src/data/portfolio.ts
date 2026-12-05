@@ -101,7 +101,7 @@ export interface Project {
   year?: string;
 }
 
-export type TimelineKind = "education" | "experience" | "internship" | "projects";
+export type TimelineKind = "education" | "experience" | "internship" | "projects" | "learning";
 
 export interface TimelineEntry {
   kind: TimelineKind;
@@ -420,28 +420,27 @@ export const projects: Project[] = [
 ];
 
 /* -------------------------------------------------------------------------- */
-/*  NOW + TIMELINE (newest-first)                                             */
+/*  TIMELINE — Story order (oldest to newest)                                 */
 /* -------------------------------------------------------------------------- */
-
-export const nowLearning = {
-  badge: "Now",
-  title: "Currently Learning",
-  description:
-    "Deepening fundamentals and expanding into new areas of software engineering.",
-  topics: ["Advanced Next.js", "Backend Development", "System Design", "AI & Machine Learning"],
-};
 
 export const timeline: TimelineEntry[] = [
   {
-    kind: "experience",
-    period: "Apr 2026 – Present",
-    title: "Website Designer",
-    organization: "Winoraa Global Events and Experiences",
-    location: "Ghaziabad, India",
-    description:
-      "Developing responsive website layouts, collaborating on engaging interfaces, and testing across devices and browsers for performance and consistency.",
-    highlights: ["Responsive design", "UI collaboration", "Cross-browser testing"],
-    link: { label: "winoraaglobal.com", href: "https://www.winoraaglobal.com/" },
+    kind: "education",
+    period: "Completed 2025",
+    title: "High School",
+    organization: "Khaitan Public School",
+    location: "Ghaziabad, Uttar Pradesh",
+    description: "Completed senior secondary education.",
+  },
+  {
+    kind: "education",
+    period: "2025 – 2028 (expected)",
+    title: "Bachelor of Computer Applications (BCA)",
+    organization: "Jagannath International Management School (JIMS)",
+    location: "New Delhi, India",
+    description: "Undergraduate studies in computer applications and software development.",
+    coursework:
+      "Coursework: DSA & OOP, DBMS, Operating Systems, Computer Networks, Software Engineering, Python & C++",
   },
   {
     kind: "projects",
@@ -462,22 +461,24 @@ export const timeline: TimelineEntry[] = [
     highlights: ["Next.js", "Supabase", "Python & AI", "PHP & MySQL"],
   },
   {
-    kind: "education",
-    period: "2025 – 2028",
-    title: "Bachelor of Computer Applications (BCA)",
-    organization: "Jagannath International Management School (JIMS)",
-    location: "New Delhi, India",
-    description: "Undergraduate studies in computer applications and software development.",
-    coursework:
-      "Coursework: DSA & OOP, DBMS, Operating Systems, Computer Networks, Software Engineering, Python & C++",
+    kind: "experience",
+    period: "Apr 2026 – Present",
+    title: "Website Designer",
+    organization: "Winoraa Global Events and Experiences",
+    location: "Ghaziabad, India",
+    description:
+      "Developing responsive website layouts, collaborating on engaging interfaces, and testing across devices and browsers for performance and consistency.",
+    highlights: ["Responsive design", "UI collaboration", "Cross-browser testing"],
+    link: { label: "winoraaglobal.com", href: "https://www.winoraaglobal.com/" },
   },
   {
-    kind: "education",
-    period: "2025",
-    title: "High School",
-    organization: "Khaitan Public School",
-    location: "Ghaziabad, Uttar Pradesh",
-    description: "Completed senior secondary education.",
+    kind: "learning",
+    period: "Now",
+    title: "Currently Learning",
+    organization: "Ongoing growth",
+    description:
+      "Deepening fundamentals and expanding into new areas of software engineering.",
+    highlights: ["Advanced Next.js", "Backend Development", "System Design", "AI & Machine Learning"],
   },
 ];
 
