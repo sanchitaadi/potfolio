@@ -85,7 +85,7 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          <h1 className="text-display text-[clamp(1.625rem,4.1vw,4.35rem)] leading-[0.95] tracking-[-0.035em]">
+          <h1 className="text-display text-[clamp(1.55rem,3.6vw,3.9rem)] leading-[0.95] tracking-[-0.035em]">
             {HERO_LINES.map((line, i) => (
               <span key={line.text} className="block overflow-hidden pb-[0.06em]">
                 <motion.span

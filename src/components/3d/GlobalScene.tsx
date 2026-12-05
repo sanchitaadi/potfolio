@@ -134,8 +134,8 @@ export default function GlobalScene() {
             {isDesktop && !reducedMotion && (
               <EffectComposer multisampling={0}>
                 <Bloom
-                  intensity={0.55}
-                  luminanceThreshold={0.5}
+                  intensity={0.32}
+                  luminanceThreshold={0.85}
                   luminanceSmoothing={0.8}
                   mipmapBlur
                 />

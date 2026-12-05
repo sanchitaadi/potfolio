@@ -54,10 +54,10 @@ const FRAG = /* glsl */ `
     vec3 b = mix(cJade, cMint, smoothstep(0.25, 0.9, uScroll));
     vec3 col = mix(a, b, aurora);
 
-    // Keep background deep obsidian black for crisp contrast
+    // Keep background deep obsidian black (#050706) with only a subtle emerald whisper
     float radial = 1.0 - smoothstep(0.15, 1.25, length(p * 0.72));
-    vec3 base = vec3(0.018, 0.026, 0.022);
-    vec3 finalCol = base + col * aurora * radial * 0.42;
+    vec3 base = vec3(0.012, 0.018, 0.015);
+    vec3 finalCol = base + col * aurora * radial * 0.12;
 
     gl_FragColor = vec4(finalCol, 1.0);
   }
