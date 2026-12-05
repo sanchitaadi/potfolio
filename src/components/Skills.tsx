@@ -15,9 +15,11 @@ const SkillsCloud3D = dynamic(() => import("@/components/3d/SkillsCloud3D"), {
   ssr: false,
   loading: () => (
     <div
-      className="h-[320px] w-full animate-pulse rounded-3xl border border-line bg-card/40 sm:h-[380px]"
+      className="flex h-[400px] w-full items-center justify-center sm:h-[500px]"
       aria-hidden="true"
-    />
+    >
+      <div className="h-56 w-56 animate-pulse rounded-full border border-emerald/20 bg-emerald/5 blur-[2px]" />
+    </div>
   ),
 });
 
