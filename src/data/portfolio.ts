@@ -472,6 +472,17 @@ export const timeline: TimelineEntry[] = [
     link: { label: "winoraaglobal.com", href: "https://www.winoraaglobal.com/" },
   },
   {
+    kind: "internship",
+    period: "15 Jun 2026 – 26 Jul 2026",
+    title: "Web Development & Website Management Intern",
+    organization: "Winoraa Global",
+    location: "Offline",
+    description:
+      "Completed an offline internship in Web Development and Website Management, contributing to live website updates, maintenance, and front-end improvements.",
+    highlights: ["Web Development", "Website Management", "Offline Internship"],
+    link: { label: "winoraaglobal.com", href: "https://www.winoraaglobal.com/" },
+  },
+  {
     kind: "learning",
     period: "Now",
     title: "Currently Learning",
