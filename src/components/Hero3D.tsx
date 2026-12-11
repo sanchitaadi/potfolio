@@ -7,7 +7,15 @@ import { Component, Suspense, useMemo, useRef, useState, type ReactNode } from "
 import * as THREE from "three";
 import { useIsDesktop } from "@/hooks/useMediaQuery";
 
-export type CameraPreset = "orbit" | "dolly" | "bullet" | "handheld";
+export type CameraPreset = "orbit" | "dolly" | "crane" | "bullet" | "handheld";
+export type LensFocal = "24mm" | "50mm" | "85mm";
+export type SubjectSpeed = 0.5 | 1 | 2;
+
+const LENS_FOV: Record<LensFocal, number> = {
+  "24mm": 56,
+  "50mm": 42,
+  "85mm": 28,
+};
 
 class CanvasErrorBoundary extends Component<
   { children: ReactNode; fallback: ReactNode },
@@ -34,49 +42,61 @@ function StaticOrbFallback() {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Higgsfield-Style Cinema Camera Rig                                        */
+/*  Higgsfield Cinema Studio Camera Director (Camera Motion + Focal Length)   */
 /* -------------------------------------------------------------------------- */
 function CameraDirector({
   preset,
+  lens,
   reducedMotion,
 }: {
   preset: CameraPreset;
+  lens: LensFocal;
   reducedMotion: boolean;
 }) {
   useFrame((state) => {
-    if (reducedMotion) return;
-    const t = state.clock.elapsedTime;
     const cam = state.camera as THREE.PerspectiveCamera;
+    const baseFov = LENS_FOV[lens];
+    const distScale = lens === "85mm" ? 1.38 : lens === "24mm" ? 0.84 : 1.0;
 
+    if (reducedMotion) {
+      if (Math.abs(cam.fov - baseFov) > 0.05) {
+        cam.fov = THREE.MathUtils.lerp(cam.fov, baseFov, 0.1);
+        cam.updateProjectionMatrix();
+      }
+      return;
+    }
+
+    const t = state.clock.elapsedTime;
     let tx = 0;
     let ty = 0;
-    let tz = 5.4;
-    let targetFov = 42;
+    let tz = 5.4 * distScale;
+    let targetFov = baseFov;
 
     if (preset === "orbit") {
-      tx = Math.sin(t * 0.45) * 0.65;
-      ty = Math.cos(t * 0.35) * 0.35;
-      tz = 5.35;
-      targetFov = 42;
+      tx = Math.sin(t * 0.45) * 0.72 * distScale;
+      ty = Math.cos(t * 0.35) * 0.38 * distScale;
+      tz = 5.35 * distScale;
     } else if (preset === "dolly") {
-      // Classic Vertigo / Hitchcock dolly-zoom breathing
+      // Hitchcock dolly-zoom counter-push
       const wave = Math.sin(t * 0.85) * 0.5 + 0.5;
-      tz = THREE.MathUtils.lerp(4.45, 6.2, wave);
-      targetFov = THREE.MathUtils.lerp(52, 34, wave);
+      tz = THREE.MathUtils.lerp(4.4 * distScale, 6.3 * distScale, wave);
+      targetFov = THREE.MathUtils.lerp(baseFov + 11, Math.max(20, baseFov - 9), wave);
       tx = Math.sin(t * 0.3) * 0.25;
       ty = Math.cos(t * 0.3) * 0.15;
+    } else if (preset === "crane") {
+      // Sweeping vertical crane rise & tilt
+      const rise = Math.sin(t * 0.65);
+      tx = Math.cos(t * 0.35) * 0.55;
+      ty = 0.95 + rise * 0.85;
+      tz = (5.2 - rise * 0.45) * distScale;
     } else if (preset === "bullet") {
-      // High-angle dramatic sweep
-      tx = Math.sin(t * 1.15) * 1.35;
-      ty = 0.55 + Math.sin(t * 0.6) * 0.2;
-      tz = 4.95;
-      targetFov = 40;
+      tx = Math.sin(t * 1.15) * 1.45 * distScale;
+      ty = 0.55 + Math.sin(t * 0.6) * 0.22;
+      tz = 4.95 * distScale;
     } else if (preset === "handheld") {
-      // Organic cinema rig micro-drift
       tx = Math.sin(t * 1.9) * 0.14 + Math.cos(t * 3.1) * 0.06;
       ty = Math.cos(t * 2.2) * 0.12 + Math.sin(t * 3.7) * 0.05;
-      tz = 5.15 + Math.sin(t * 1.3) * 0.15;
-      targetFov = 44;
+      tz = (5.15 + Math.sin(t * 1.3) * 0.15) * distScale;
     }
 
     cam.position.x = THREE.MathUtils.lerp(cam.position.x, tx, 0.06);
@@ -93,7 +113,7 @@ function CameraDirector({
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Architectural Emerald Gyroscope + Torus-Knot Core + Orbiting Satellites   */
+/*  Subject Layer: Emerald Gyroscope + Torus-Knot Core + Orbiting Satellites  */
 /* -------------------------------------------------------------------------- */
 function EmeraldGyroscope({
   simplified,
@@ -101,12 +121,14 @@ function EmeraldGyroscope({
   pointerRef,
   burstAt,
   preset,
+  subjectSpeed,
 }: {
   simplified: boolean;
   reducedMotion: boolean;
   pointerRef: React.MutableRefObject<{ x: number; y: number }>;
   burstAt: number;
   preset: CameraPreset;
+  subjectSpeed: SubjectSpeed;
 }) {
   const rootRef = useRef<THREE.Group>(null);
   const knotRef = useRef<THREE.Mesh>(null);
@@ -122,7 +144,7 @@ function EmeraldGyroscope({
     const t = state.clock.elapsedTime;
     const sinceBurst = burstAt > 0 ? Math.max(0, (performance.now() - burstAt) / 1000) : 99;
     const isBursting = sinceBurst < 1.3;
-    const timeScale = preset === "bullet" ? 0.28 : 1;
+    const timeScale = (preset === "bullet" ? 0.25 : 1) * subjectSpeed;
 
     if (rootRef.current) {
       const targetX = reducedMotion ? 0 : pointerRef.current.y * 0.4;
@@ -167,7 +189,7 @@ function EmeraldGyroscope({
     }
     if (cageRef.current) {
       cageRef.current.rotation.y -= dt * 0.12 * timeScale;
-      const pulse = 1 + Math.sin(t * 1.4) * 0.025;
+      const pulse = 1 + Math.sin(t * 1.4 * subjectSpeed) * 0.025;
       cageRef.current.scale.setScalar(pulse);
     }
     if (ringARef.current) {
@@ -187,12 +209,11 @@ function EmeraldGyroscope({
 
   return (
     <Float
-      speed={reducedMotion ? 0 : preset === "bullet" ? 0.5 : 1.4}
+      speed={reducedMotion ? 0 : preset === "bullet" ? 0.5 : 1.4 * subjectSpeed}
       rotationIntensity={reducedMotion ? 0 : 0.2}
       floatIntensity={reducedMotion ? 0 : 0.42}
     >
       <group ref={rootRef}>
-        {/* 1. Inner Glowing Emerald Crystal Nucleus */}
         <mesh ref={nucleusRef}>
           <octahedronGeometry args={[0.38, 0]} />
           <meshStandardMaterial
@@ -204,7 +225,6 @@ function EmeraldGyroscope({
           />
         </mesh>
 
-        {/* 2. Sculpted Metallic Emerald Torus-Knot */}
         <mesh ref={knotRef}>
           <torusKnotGeometry args={[0.74, 0.052, simplified ? 96 : 160, simplified ? 14 : 24, 2, 3]} />
           <meshStandardMaterial
@@ -217,7 +237,6 @@ function EmeraldGyroscope({
           />
         </mesh>
 
-        {/* 3. Outer Refractive Emerald Glass Sphere */}
         <mesh>
           <sphereGeometry args={[1.18, segments, segments]} />
           <meshPhysicalMaterial
@@ -237,7 +256,6 @@ function EmeraldGyroscope({
           />
         </mesh>
 
-        {/* 4. Geodesic Wireframe Lattice */}
         <mesh ref={cageRef}>
           <icosahedronGeometry args={[1.38, 1]} />
           <meshStandardMaterial
@@ -250,7 +268,6 @@ function EmeraldGyroscope({
           />
         </mesh>
 
-        {/* 5. Gyroscope Ring A + 2 Orbiting Satellite Nodes */}
         <group ref={ringARef} rotation={[Math.PI / 3, 0.25, 0]}>
           <mesh>
             <torusGeometry args={[1.68, 0.02, simplified ? 10 : 18, segments]} />
@@ -272,7 +289,6 @@ function EmeraldGyroscope({
           </mesh>
         </group>
 
-        {/* 6. Gyroscope Ring B + 2 Orbiting Satellite Nodes */}
         <group ref={ringBRef} rotation={[-Math.PI / 4, -Math.PI / 4, 0.3]}>
           <mesh>
             <torusGeometry args={[1.95, 0.015, simplified ? 10 : 18, segments]} />
@@ -294,7 +310,6 @@ function EmeraldGyroscope({
           </mesh>
         </group>
 
-        {/* 7. Outer Precision Ring C + Satellite (Desktop) */}
         {!simplified && (
           <group ref={ringCRef} rotation={[Math.PI / 2.2, -0.45, 0.6]}>
             <mesh>
@@ -316,7 +331,6 @@ function EmeraldGyroscope({
           </group>
         )}
 
-        {/* Easter-egg shockwave ring */}
         <mesh ref={burstWaveRef} visible={false}>
           <torusGeometry args={[1.2, 0.035, 12, 64]} />
           <meshBasicMaterial color="#00e5a0" transparent opacity={0.75} />
@@ -332,12 +346,16 @@ function SceneContent({
   pointerRef,
   burstAt,
   preset,
+  lens,
+  subjectSpeed,
 }: {
   simplified: boolean;
   reducedMotion: boolean;
   pointerRef: React.MutableRefObject<{ x: number; y: number }>;
   burstAt: number;
   preset: CameraPreset;
+  lens: LensFocal;
+  subjectSpeed: SubjectSpeed;
 }) {
   return (
     <>
@@ -346,7 +364,7 @@ function SceneContent({
       <pointLight position={[-4, -3, -2]} intensity={2.4} color="#00e5a0" distance={12} />
       <pointLight position={[0, 3.5, 2]} intensity={1.4} color="#00a878" distance={10} />
 
-      <CameraDirector preset={preset} reducedMotion={reducedMotion} />
+      <CameraDirector preset={preset} lens={lens} reducedMotion={reducedMotion} />
 
       <Environment resolution={simplified ? 128 : 256}>
         <Lightformer
@@ -381,6 +399,7 @@ function SceneContent({
         pointerRef={pointerRef}
         burstAt={burstAt}
         preset={preset}
+        subjectSpeed={subjectSpeed}
       />
 
       {!reducedMotion && (
@@ -397,7 +416,15 @@ function SceneContent({
   );
 }
 
-export default function Hero3D({ preset = "orbit" }: { preset?: CameraPreset }) {
+export default function Hero3D({
+  preset = "orbit",
+  lens = "50mm",
+  subjectSpeed = 1,
+}: {
+  preset?: CameraPreset;
+  lens?: LensFocal;
+  subjectSpeed?: SubjectSpeed;
+}) {
   const isDesktop = useIsDesktop();
   const reducedMotion = Boolean(useReducedMotion());
   const simplified = !isDesktop;
@@ -476,6 +503,8 @@ export default function Hero3D({ preset = "orbit" }: { preset?: CameraPreset }) 
               pointerRef={pointerRef}
               burstAt={burstAt}
               preset={preset}
+              lens={lens}
+              subjectSpeed={subjectSpeed}
             />
           </Suspense>
         </Canvas>

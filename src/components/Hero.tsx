@@ -2,9 +2,9 @@
 
 import dynamic from "next/dynamic";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Camera, Download } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Camera, Download, Focus, Gauge } from "lucide-react";
 import { useRef, useState } from "react";
-import type { CameraPreset } from "@/components/Hero3D";
+import type { CameraPreset, LensFocal, SubjectSpeed } from "@/components/Hero3D";
 import { useIntro } from "@/components/providers/IntroProvider";
 import { SocialIcon } from "@/components/ui/Icons";
 import KineticText from "@/components/ui/KineticText";
@@ -31,15 +31,21 @@ const HERO_LINES = [
 const CAMERA_PRESETS: { id: CameraPreset; label: string }[] = [
   { id: "orbit", label: "Orbit" },
   { id: "dolly", label: "Dolly Zoom" },
+  { id: "crane", label: "Crane" },
   { id: "bullet", label: "Bullet Time" },
   { id: "handheld", label: "Handheld" },
 ];
+
+const LENSES: LensFocal[] = ["24mm", "50mm", "85mm"];
+const SPEEDS: SubjectSpeed[] = [0.5, 1, 2];
 
 export default function Hero() {
   const { ready } = useIntro();
   const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const [preset, setPreset] = useState<CameraPreset>("orbit");
+  const [lens, setLens] = useState<LensFocal>("50mm");
+  const [subjectSpeed, setSubjectSpeed] = useState<SubjectSpeed>(1);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -206,43 +212,92 @@ export default function Hero() {
           )}
         </div>
 
-        {/* RIGHT COLUMN — Interactive 3D Centerpiece + Higgsfield Camera Controls */}
+        {/* RIGHT COLUMN — Interactive 3D Centerpiece + Higgsfield Cinema Studio Dock */}
         <motion.div
           initial={{ opacity: 0, scale: 0.94 }}
           animate={ready ? { opacity: 1, scale: 1 } : undefined}
           transition={{ duration: 1.1, delay: 0.28, ease: EASE_OUT_EXPO }}
           className="relative flex w-full min-w-0 flex-col items-center lg:col-span-5"
         >
-          <div className="relative h-[320px] w-full sm:h-[400px] lg:h-[500px]">
-            <Hero3D preset={preset} />
+          <div className="relative h-[300px] w-full sm:h-[380px] lg:h-[460px]">
+            <Hero3D preset={preset} lens={lens} subjectSpeed={subjectSpeed} />
           </div>
 
-          <div
-            className="mt-2 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-line bg-ink/80 p-1.5 backdrop-blur-xl"
-            role="group"
-            aria-label="3D camera motion presets"
-          >
-            <span className="inline-flex items-center gap-1.5 px-2.5 text-[10px] font-mono uppercase tracking-[0.18em] text-muted">
-              <Camera size={12} className="text-emerald" aria-hidden="true" />
-              Cam
-            </span>
-            {CAMERA_PRESETS.map((cam) => {
-              const active = preset === cam.id;
-              return (
-                <button
-                  key={cam.id}
-                  type="button"
-                  onClick={() => setPreset(cam.id)}
-                  className={`rounded-full px-3 py-1 text-[10px] font-mono uppercase tracking-[0.14em] transition-all duration-300 ${
-                    active
-                      ? "bg-emerald font-bold text-ink shadow-[0_0_16px_rgba(0,229,160,0.6)]"
-                      : "text-muted hover:text-paper"
-                  }`}
-                >
-                  {cam.label}
-                </button>
-              );
-            })}
+          {/* Higgsfield Cinema Studio Control Dock */}
+          <div className="mt-2 w-full max-w-md space-y-2 rounded-2xl border border-line bg-ink/80 p-2.5 backdrop-blur-xl">
+            {/* Row 1: Camera Motion */}
+            <div
+              className="flex flex-wrap items-center gap-1"
+              role="group"
+              aria-label="Camera motion presets"
+            >
+              <span className="inline-flex items-center gap-1 px-2 text-[10px] font-mono uppercase tracking-[0.16em] text-muted">
+                <Camera size={11} className="text-emerald" aria-hidden="true" />
+                Cam
+              </span>
+              {CAMERA_PRESETS.map((cam) => {
+                const active = preset === cam.id;
+                return (
+                  <button
+                    key={cam.id}
+                    type="button"
+                    onClick={() => setPreset(cam.id)}
+                    className={`rounded-full px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.12em] transition-all duration-300 ${
+                      active
+                        ? "bg-emerald font-bold text-ink shadow-[0_0_14px_rgba(0,229,160,0.55)]"
+                        : "text-muted hover:text-paper"
+                    }`}
+                  >
+                    {cam.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Row 2: Lens Focal Length & Subject Motion Speed */}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line-soft pt-2">
+              <div className="flex items-center gap-1" role="group" aria-label="Lens focal length">
+                <span className="inline-flex items-center gap-1 px-2 text-[10px] font-mono uppercase tracking-[0.16em] text-muted">
+                  <Focus size={11} className="text-emerald" aria-hidden="true" />
+                  Lens
+                </span>
+                {LENSES.map((l) => (
+                  <button
+                    key={l}
+                    type="button"
+                    onClick={() => setLens(l)}
+                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-mono transition-colors ${
+                      lens === l
+                        ? "border border-emerald/50 bg-emerald/15 font-semibold text-emerald"
+                        : "text-muted hover:text-paper"
+                    }`}
+                  >
+                    {l}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-1" role="group" aria-label="Subject speed">
+                <span className="inline-flex items-center gap-1 px-1.5 text-[10px] font-mono uppercase tracking-[0.16em] text-muted">
+                  <Gauge size={11} className="text-emerald" aria-hidden="true" />
+                  Subj
+                </span>
+                {SPEEDS.map((sp) => (
+                  <button
+                    key={sp}
+                    type="button"
+                    onClick={() => setSubjectSpeed(sp)}
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-mono transition-colors ${
+                      subjectSpeed === sp
+                        ? "border border-emerald/50 bg-emerald/15 font-semibold text-emerald"
+                        : "text-muted hover:text-paper"
+                    }`}
+                  >
+                    {sp}×
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </motion.div>
       </div>
