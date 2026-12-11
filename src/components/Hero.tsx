@@ -2,8 +2,9 @@
 
 import dynamic from "next/dynamic";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Download } from "lucide-react";
-import { useRef } from "react";
+import { ArrowDownRight, ArrowUpRight, Camera, Download } from "lucide-react";
+import { useRef, useState } from "react";
+import type { CameraPreset } from "@/components/Hero3D";
 import { useIntro } from "@/components/providers/IntroProvider";
 import { SocialIcon } from "@/components/ui/Icons";
 import KineticText from "@/components/ui/KineticText";
@@ -27,10 +28,18 @@ const HERO_LINES = [
   { text: "EXPERIENCES.", accent: false },
 ];
 
+const CAMERA_PRESETS: { id: CameraPreset; label: string }[] = [
+  { id: "orbit", label: "Orbit" },
+  { id: "dolly", label: "Dolly Zoom" },
+  { id: "bullet", label: "Bullet Time" },
+  { id: "handheld", label: "Handheld" },
+];
+
 export default function Hero() {
   const { ready } = useIntro();
   const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
+  const [preset, setPreset] = useState<CameraPreset>("orbit");
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -46,8 +55,12 @@ export default function Hero() {
       id="home"
       className="relative z-10 flex min-h-screen items-center overflow-hidden bg-transparent pb-16 pt-28 lg:pb-20 lg:pt-32"
     >
-      {/* Subtle grid + parallax giant outlined watermark */}
+      {/* Subtle grid + anamorphic emerald streak + parallax giant outlined watermark */}
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-35 mask-radial-fade" aria-hidden="true" />
+      <div
+        className="pointer-events-none absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-emerald/35 to-transparent blur-[1px]"
+        aria-hidden="true"
+      />
       <motion.div
         style={reduced ? undefined : { x: bgTextX }}
         className="pointer-events-none absolute bottom-10 left-0 whitespace-nowrap font-display text-[clamp(4.5rem,14vw,13rem)] font-black uppercase leading-none tracking-tighter text-outline opacity-35 select-none"
@@ -193,14 +206,44 @@ export default function Hero() {
           )}
         </div>
 
-        {/* RIGHT COLUMN — Interactive 3D Centerpiece */}
+        {/* RIGHT COLUMN — Interactive 3D Centerpiece + Higgsfield Camera Controls */}
         <motion.div
           initial={{ opacity: 0, scale: 0.94 }}
           animate={ready ? { opacity: 1, scale: 1 } : undefined}
           transition={{ duration: 1.1, delay: 0.28, ease: EASE_OUT_EXPO }}
-          className="relative h-[320px] w-full min-w-0 sm:h-[420px] lg:col-span-5 lg:h-[540px]"
+          className="relative flex w-full min-w-0 flex-col items-center lg:col-span-5"
         >
-          <Hero3D />
+          <div className="relative h-[320px] w-full sm:h-[400px] lg:h-[500px]">
+            <Hero3D preset={preset} />
+          </div>
+
+          <div
+            className="mt-2 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-line bg-ink/80 p-1.5 backdrop-blur-xl"
+            role="group"
+            aria-label="3D camera motion presets"
+          >
+            <span className="inline-flex items-center gap-1.5 px-2.5 text-[10px] font-mono uppercase tracking-[0.18em] text-muted">
+              <Camera size={12} className="text-emerald" aria-hidden="true" />
+              Cam
+            </span>
+            {CAMERA_PRESETS.map((cam) => {
+              const active = preset === cam.id;
+              return (
+                <button
+                  key={cam.id}
+                  type="button"
+                  onClick={() => setPreset(cam.id)}
+                  className={`rounded-full px-3 py-1 text-[10px] font-mono uppercase tracking-[0.14em] transition-all duration-300 ${
+                    active
+                      ? "bg-emerald font-bold text-ink shadow-[0_0_16px_rgba(0,229,160,0.6)]"
+                      : "text-muted hover:text-paper"
+                  }`}
+                >
+                  {cam.label}
+                </button>
+              );
+            })}
+          </div>
         </motion.div>
       </div>
 

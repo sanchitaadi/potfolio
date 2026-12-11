@@ -24,8 +24,25 @@ function ProjectCard({
     <div id={`project-${project.slug}`} className="scroll-mt-24">
       <TiltCard
         max={4}
-        className="group overflow-hidden rounded-3xl border border-line bg-card/80 p-7 backdrop-blur-xl transition-colors duration-300 hover:border-emerald/55 sm:p-9"
+        className="group relative overflow-hidden rounded-3xl border border-line bg-card/80 p-7 backdrop-blur-xl transition-colors duration-300 hover:border-emerald/55 sm:p-9"
       >
+        {/* Cinema viewfinder corner brackets on hover */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-3.5 top-3.5 h-3.5 w-3.5 border-l border-t border-emerald/0 transition-all duration-300 group-hover:border-emerald/75"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-3.5 top-3.5 h-3.5 w-3.5 border-r border-t border-emerald/0 transition-all duration-300 group-hover:border-emerald/75"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-3.5 left-3.5 h-3.5 w-3.5 border-b border-l border-emerald/0 transition-all duration-300 group-hover:border-emerald/75"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-3.5 right-3.5 h-3.5 w-3.5 border-b border-r border-emerald/0 transition-all duration-300 group-hover:border-emerald/75"
+        />
         <div className="flex flex-col justify-between gap-6">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-3">

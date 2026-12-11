@@ -6,6 +6,7 @@ import { IntroProvider } from "@/components/providers/IntroProvider";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import Loader from "@/components/Loader";
 import ScrollProgress from "@/components/ScrollProgress";
+import CinematicHUD from "@/components/CinematicHUD";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <SmoothScroll />
           <Loader />
           <ScrollProgress />
+          <CinematicHUD />
           <div className="noise" aria-hidden="true" />
           {children}
         </IntroProvider>

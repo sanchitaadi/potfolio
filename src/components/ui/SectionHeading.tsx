@@ -49,10 +49,18 @@ export default function SectionHeading({
             <motion.span
               key={line}
               className={`block ${i === accentLine ? "text-gradient-emerald" : "text-paper"}`}
-              initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={
+                reduced
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: 18, clipPath: "inset(0 100% 0 0)" }
+              }
+              whileInView={
+                reduced
+                  ? { opacity: 1 }
+                  : { opacity: 1, y: 0, clipPath: "inset(0 0% 0 0)" }
+              }
               viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.75, delay: i * 0.08, ease: EASE_OUT_EXPO }}
+              transition={{ duration: 0.85, delay: i * 0.1, ease: EASE_OUT_EXPO }}
             >
               {line}
             </motion.span>

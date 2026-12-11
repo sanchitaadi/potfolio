@@ -7,6 +7,8 @@ import { Component, Suspense, useMemo, useRef, useState, type ReactNode } from "
 import * as THREE from "three";
 import { useIsDesktop } from "@/hooks/useMediaQuery";
 
+export type CameraPreset = "orbit" | "dolly" | "bullet" | "handheld";
+
 class CanvasErrorBoundary extends Component<
   { children: ReactNode; fallback: ReactNode },
   { hasError: boolean }
@@ -32,6 +34,65 @@ function StaticOrbFallback() {
 }
 
 /* -------------------------------------------------------------------------- */
+/*  Higgsfield-Style Cinema Camera Rig                                        */
+/* -------------------------------------------------------------------------- */
+function CameraDirector({
+  preset,
+  reducedMotion,
+}: {
+  preset: CameraPreset;
+  reducedMotion: boolean;
+}) {
+  useFrame((state) => {
+    if (reducedMotion) return;
+    const t = state.clock.elapsedTime;
+    const cam = state.camera as THREE.PerspectiveCamera;
+
+    let tx = 0;
+    let ty = 0;
+    let tz = 5.4;
+    let targetFov = 42;
+
+    if (preset === "orbit") {
+      tx = Math.sin(t * 0.45) * 0.65;
+      ty = Math.cos(t * 0.35) * 0.35;
+      tz = 5.35;
+      targetFov = 42;
+    } else if (preset === "dolly") {
+      // Classic Vertigo / Hitchcock dolly-zoom breathing
+      const wave = Math.sin(t * 0.85) * 0.5 + 0.5;
+      tz = THREE.MathUtils.lerp(4.45, 6.2, wave);
+      targetFov = THREE.MathUtils.lerp(52, 34, wave);
+      tx = Math.sin(t * 0.3) * 0.25;
+      ty = Math.cos(t * 0.3) * 0.15;
+    } else if (preset === "bullet") {
+      // High-angle dramatic sweep
+      tx = Math.sin(t * 1.15) * 1.35;
+      ty = 0.55 + Math.sin(t * 0.6) * 0.2;
+      tz = 4.95;
+      targetFov = 40;
+    } else if (preset === "handheld") {
+      // Organic cinema rig micro-drift
+      tx = Math.sin(t * 1.9) * 0.14 + Math.cos(t * 3.1) * 0.06;
+      ty = Math.cos(t * 2.2) * 0.12 + Math.sin(t * 3.7) * 0.05;
+      tz = 5.15 + Math.sin(t * 1.3) * 0.15;
+      targetFov = 44;
+    }
+
+    cam.position.x = THREE.MathUtils.lerp(cam.position.x, tx, 0.06);
+    cam.position.y = THREE.MathUtils.lerp(cam.position.y, ty, 0.06);
+    cam.position.z = THREE.MathUtils.lerp(cam.position.z, tz, 0.06);
+    if (Math.abs(cam.fov - targetFov) > 0.05) {
+      cam.fov = THREE.MathUtils.lerp(cam.fov, targetFov, 0.06);
+      cam.updateProjectionMatrix();
+    }
+    cam.lookAt(0, 0, 0);
+  });
+
+  return null;
+}
+
+/* -------------------------------------------------------------------------- */
 /*  Architectural Emerald Gyroscope + Torus-Knot Core + Orbiting Satellites   */
 /* -------------------------------------------------------------------------- */
 function EmeraldGyroscope({
@@ -39,11 +100,13 @@ function EmeraldGyroscope({
   reducedMotion,
   pointerRef,
   burstAt,
+  preset,
 }: {
   simplified: boolean;
   reducedMotion: boolean;
   pointerRef: React.MutableRefObject<{ x: number; y: number }>;
   burstAt: number;
+  preset: CameraPreset;
 }) {
   const rootRef = useRef<THREE.Group>(null);
   const knotRef = useRef<THREE.Mesh>(null);
@@ -59,10 +122,11 @@ function EmeraldGyroscope({
     const t = state.clock.elapsedTime;
     const sinceBurst = burstAt > 0 ? Math.max(0, (performance.now() - burstAt) / 1000) : 99;
     const isBursting = sinceBurst < 1.3;
+    const timeScale = preset === "bullet" ? 0.28 : 1;
 
     if (rootRef.current) {
       const targetX = reducedMotion ? 0 : pointerRef.current.y * 0.4;
-      const targetY = reducedMotion ? 0 : pointerRef.current.x * 0.5 + t * 0.14;
+      const targetY = reducedMotion ? 0 : pointerRef.current.x * 0.5 + t * 0.14 * timeScale;
       rootRef.current.rotation.x = THREE.MathUtils.lerp(rootRef.current.rotation.x, targetX, 0.06);
       rootRef.current.rotation.y = THREE.MathUtils.lerp(
         rootRef.current.rotation.y,
@@ -91,7 +155,7 @@ function EmeraldGyroscope({
 
     if (reducedMotion) return;
 
-    const spinBoost = isBursting ? 3.2 : 1;
+    const spinBoost = (isBursting ? 3.2 : 1) * timeScale;
 
     if (knotRef.current) {
       knotRef.current.rotation.x += dt * 0.28 * spinBoost;
@@ -102,7 +166,7 @@ function EmeraldGyroscope({
       nucleusRef.current.rotation.z += dt * 0.25 * spinBoost;
     }
     if (cageRef.current) {
-      cageRef.current.rotation.y -= dt * 0.12;
+      cageRef.current.rotation.y -= dt * 0.12 * timeScale;
       const pulse = 1 + Math.sin(t * 1.4) * 0.025;
       cageRef.current.scale.setScalar(pulse);
     }
@@ -123,7 +187,7 @@ function EmeraldGyroscope({
 
   return (
     <Float
-      speed={reducedMotion ? 0 : 1.4}
+      speed={reducedMotion ? 0 : preset === "bullet" ? 0.5 : 1.4}
       rotationIntensity={reducedMotion ? 0 : 0.2}
       floatIntensity={reducedMotion ? 0 : 0.42}
     >
@@ -267,11 +331,13 @@ function SceneContent({
   reducedMotion,
   pointerRef,
   burstAt,
+  preset,
 }: {
   simplified: boolean;
   reducedMotion: boolean;
   pointerRef: React.MutableRefObject<{ x: number; y: number }>;
   burstAt: number;
+  preset: CameraPreset;
 }) {
   return (
     <>
@@ -279,6 +345,8 @@ function SceneContent({
       <directionalLight position={[4, 5, 4]} intensity={1.9} color="#d6fff1" />
       <pointLight position={[-4, -3, -2]} intensity={2.4} color="#00e5a0" distance={12} />
       <pointLight position={[0, 3.5, 2]} intensity={1.4} color="#00a878" distance={10} />
+
+      <CameraDirector preset={preset} reducedMotion={reducedMotion} />
 
       <Environment resolution={simplified ? 128 : 256}>
         <Lightformer
@@ -312,6 +380,7 @@ function SceneContent({
         reducedMotion={reducedMotion}
         pointerRef={pointerRef}
         burstAt={burstAt}
+        preset={preset}
       />
 
       {!reducedMotion && (
@@ -328,7 +397,7 @@ function SceneContent({
   );
 }
 
-export default function Hero3D() {
+export default function Hero3D({ preset = "orbit" }: { preset?: CameraPreset }) {
   const isDesktop = useIsDesktop();
   const reducedMotion = Boolean(useReducedMotion());
   const simplified = !isDesktop;
@@ -406,6 +475,7 @@ export default function Hero3D() {
               reducedMotion={reducedMotion}
               pointerRef={pointerRef}
               burstAt={burstAt}
+              preset={preset}
             />
           </Suspense>
         </Canvas>
